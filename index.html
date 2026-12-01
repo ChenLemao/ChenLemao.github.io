@@ -1,22 +1,70 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hendera Chen Lemao - Guru Mandarin</title>
-<style>body{margin:0;font-family:Arial;background:#FFF8E1;color:#333}header{background:#C1272D;color:#fff;padding:20px;text-align:center}header h1{margin:0}header p{color:#FFD700}.hero{background:#C1272D;color:#fff;text-align:center;padding:40px 20px}.hero img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:5px solid #FFD700}.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none}.yellow{background:#FFD700;color:#C1272D}.green{background:#25D366;color:#fff}.pink{background:#E1306C;color:#fff}.section{padding:30px 20px;max-width:800px;margin:auto}.card{background:#fff;border:2px solid #FFD700;border-radius:16px;padding:20px;margin:12px 0}.cta{background:#C1272D;color:#fff;text-align:center;padding:30px 20px}.cta a{color:#FFD700;font-weight:700}footer{text-align:center;padding:20px;font-size:13px}</style></head>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hendera Chen Lemao - Guru Mandarin</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#FFF8E1;color:#333}
+header{background:#C1272D;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+header b{font-size:20px} header b span{color:#FFD700}
+nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;margin:5px}
+.yellow{background:#FFD700;color:#C1272D}.green{background:#25D366;color:#fff}.pink{background:#E1306C;color:#fff}.white{background:#fff;color:#C1272D}
+.hero{background:#C1272D;color:#fff;text-align:center;padding:40px 20px}
+.hero img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:6px solid #FFD700}
+.hero h1{font-size:34px;margin:15px 0 5px}.hero h1 span{color:#FFD700}
+.hero p{max-width:600px;margin:auto;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:30px;margin-top:25px;flex-wrap:wrap}.stats b{font-size:24px;color:#FFD700;display:block}
+.section{padding:35px 20px;max-width:850px;margin:auto}.section h2{text-align:center;color:#C1272D}
+.card{background:#fff;border:2px solid #FFD700;border-radius:16px;padding:20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid div{background:#fff;border:1px solid #FFD700;border-radius:12px;padding:15px}
+.cta{background:#C1272D;color:#fff;text-align:center;padding:35px 20px}
+.cta a{color:#FFD700}
+footer{text-align:center;padding:20px;font-size:13px;background:#fff}
+@media(max-width:600px){.grid{grid-template-columns:1fr} nav{display:none}}
+</style>
+</head>
 <body>
-<header><h1>Hendera Chen Lemao</h1><p>Guru Mandarin | 汉语老师 | Tangerang</p></header>
+
+<header><b>Hendera <span>Chen Lemao</span></b>
+<nav><a href="#">Beranda</a><a href="#tentang">Tentang Saya</a><a href="#kelas">Kelas</a><a href="#testimoni">Testimoni</a><a href="#kontak">Kontak</a></nav>
+<a class="btn green" style="padding:8px 16px;font-size:13px" href="https://wa.me/6282120540507">Konsultasi Gratis</a>
+</header>
+
 <div class="hero">
 <img src="foto.jpg" alt="Hendera Chen Lemao">
-<h2>Belajar Mandarin Jadi Mudah & Menyenangkan!</h2>
-<p>Untuk Anak, Remaja & Dewasa - Dari Nol Sampai Lancar</p>
-<a class="btn yellow" href="#kelas">Mulai Belajar Sekarang</a><br>
-<a class="btn green" href="https://wa.me/6282120540507">💬 Konsultasi Gratis</a><br>
+<p style="color:#FFD700;font-weight:700">✨ Guru Mandarin Profesional | 汉语老师</p>
+<h1>Belajar Mandarin Jadi <span>Mudah & Menyenangkan!</span></h1>
+<p>Untuk Anak, Remaja & Dewasa - Dari Nol Sampai Lancar. Metode belajar yang seru, interaktif, dan disesuaikan dengan kebutuhan Anda.</p><br>
+<a class="btn yellow" href="#kelas">Mulai Belajar Sekarang →</a>
+<a class="btn white" href="#tentang">Kenalan Dulu</a><br>
 <a class="btn pink" href="https://instagram.com/chen_lemao">📸 Instagram @chen_lemao</a>
+<div class="stats"><div><b>10+</b>Tahun Pengalaman</div><div><b>500+</b>Siswa Sukses</div><div><b>4.9/5</b>Rating Siswa</div></div>
 </div>
-<div class="section" id="kelas"><h2>📚 Kelas Kami</h2>
-<div class="card"><h3>👶 Kelas Anak (4-12 Tahun)</h3><p>Belajar lewat lagu, gambar & permainan. Seru!</p></div>
-<div class="card"><h3>🧑‍🎓 Kelas Remaja & Ujian</h3><p>Persiapan HSK & ujian sekolah.</p></div>
-<div class="card"><h3>👨‍💼 Kelas Dewasa & Bisnis</h3><p>Mandarin untuk kerja & bisnis.</p></div>
-<div class="card"><h3>💻 Kelas Online / Privat</h3><p>Fleksibel, 1-on-1 via Zoom / WhatsApp.</p></div>
+
+<div class="section" id="tentang"><h2>👋 Tentang Laoshi Hendera</h2>
+<div class="card"><p>Halo! Saya <b>Hendera Chen Lemao</b>, guru Mandarin yang sudah mengajar lebih dari 10 tahun. Saya percaya belajar bahasa harus menyenangkan, bukan menghafal yang membosankan.</p><p>📍 Tangerang, Banten<br>🎓 Berpengalaman mengajar anak, remaja, dewasa & korporat<br>🏆 Persiapan ujian HSK 1-6</p>
+<p>📸 Instagram: <a href="https://instagram.com/chen_lemao" style="color:#E1306C;font-weight:800">@chen_lemao</a> - Follow yuk, banyak tips Mandarin gratis!</p></div></div>
+
+<div class="section" id="kelas"><h2>📚 Program Kelas</h2>
+<div class="grid">
+<div><h3>👶 Kelas Anak (4-12 Thn)</h3><p>Belajar lewat lagu, gambar & permainan.</p></div>
+<div><h3>🧑‍🎓 Kelas Remaja & Ujian</h3><p>Persiapan HSK & ujian sekolah.</p></div>
+<div><h3>👨‍💼 Kelas Dewasa & Bisnis</h3><p>Mandarin untuk kerja & bisnis.</p></div>
+<div><h3>💻 Kelas Online / Privat</h3><p>Fleksibel, 1-on-1 via Zoom / WhatsApp.</p></div>
+</div></div>
+
+<div class="section" id="testimoni"><h2>⭐ Kata Mereka</h2>
+<div class="card"><p>"Anak saya sekarang suka banget Mandarin! Laoshi Hendera sabar banget." - <b>Mama Sarah, Tangerang</b></p></div>
+<div class="card"><p>"Lulus HSK 4 berkat bimbingan Laoshi. Penjelasannya gampang dimengerti." - <b>Andi, Mahasiswa</b></p></div></div>
+
+<div class="cta" id="kontak"><h2>Siap Mulai Belajar Mandarin?</h2><p>Jangan ragu! Konsultasi pertama GRATIS. Tanya jadwal & harga dulu aja.</p>
+<a class="btn green" href="https://wa.me/6282120540507">💬 Chat WhatsApp Sekarang</a><br><br>
+<a class="btn pink" href="https://instagram.com/chen_lemao">📸 Follow Instagram @chen_lemao</a>
+<p style="margin-top:20px">📍 Tangerang, Banten &nbsp; | &nbsp; 📸 <a href="https://instagram.com/chen_lemao">@chen_lemao</a> &nbsp; | &nbsp; 📘 Hendera Chen Lemao</p>
 </div>
-<div class="cta"><h2>Mau Coba Kelas Gratis?</h2><p>Chat Laoshi sekarang!</p><a class="btn green" href="https://wa.me/6282120540507">💬 Chat WhatsApp</a><br><br><p>📍 Tangerang, Banten | 📸 <a href="https://instagram.com/chen_lemao">@chen_lemao</a> | 📘 Hendera Chen Lemao</p></div>
-<footer>© 2026 Hendera Chen Lemao - chenlemao.github.io</footer>
-</body></html>
+
+<footer>© 2026 Hendera Chen Lemao - chenlemao.github.io | Belajar Mandarin Jadi Mudah & Menyenangkan</footer>
+</body>
+</html>
