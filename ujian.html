@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MandarinArena - Ujian Laoshi Hendera</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6}
+.top{background:#0f172a;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:20px}.top b span{color:#facc15}
+.top small{background:#22c55e;padding:5px 10px;border-radius:99px;font-size:12px}
+.wrap{max-width:1000px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{margin:0 0 5px}.muted{color:#666;font-size:14px;line-height:1.5}
+label{display:block;margin:14px 0 5px;font-weight:700;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;box-sizing:border-box}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px}
+.blue{background:#2563eb;color:#fff}.green{background:#16a34a;color:#fff}
+.info{background:#f8fafc;border-radius:12px;padding:14px;margin-top:16px;font-size:14px;line-height:1.8}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;color:#666} td,th{padding:10px 4px;border-bottom:1px solid #eee}
+.q{margin:18px 0}.q b{display:block;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;background:#fff;cursor:pointer}
+.opt:hover{border-color:#2563eb}.opt.sel{background:#dbeafe;border-color:#2563eb;font-weight:700}
+.timer{background:#fef2f2;color:#dc2626;text-align:center;padding:10px;border-radius:10px;font-weight:800}
+.hide{display:none}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><b>Mandarin<span>Arena</span> <small style="background:#facc15;color:#000">汉语</small></b><small>● Demo - Tersimpan di HP</small></div>
+
+<div class="wrap" id="home">
+<div class="card">
+<span class="badge">✦ SISTEM EVALUASI MANDARIN</span>
+<h2>Selamat Datang di MandarinArena!</h2>
+<p class="muted">Ujian Mandarin interaktif dari Laoshi Hendera Chen Lemao. Jawab dengan cepat dan tepat untuk meraih skor tertinggi dan naik ke puncak klasemen!</p>
+<label>Nama Lengkap</label><input id="nama" placeholder="Contoh: Budi Santoso">
+<label>Pilih Kelas / Ujian</label>
+<select id="kelas">
+<option>Kelas Anak - Kosakata Dasar</option>
+<option>Kelas Remaja - Kosakata & Pinyin</option>
+<option>Kelas Dewasa - Percakapan</option>
+<option>HSK 1 - Ujian Level 1</option>
+<option>HSK 2 - Ujian Level 2</option>
+</select>
+<label>No. Absen (Opsional)</label><input id="absen" placeholder="Contoh: 5">
+<button class="btn blue" onclick="mulai()">▶ Mulai Mengerjakan Ujian</button>
+<div class="info">
+<b>📋 Informasi Ujian Demo:</b><br>
+• <b>10</b> Butir Soal Pilihan Ganda<br>
+• Waktu: <b>10 Menit</b><br>
+• Skor Dasar: <b>3.000 / Soal Benar</b><br>
+• Bonus Kecepatan Maks: <b>+25.000</b> (Makin cepat, makin besar!)<br>
+• Nilai langsung masuk Klasemen di kanan
+</div>
+</div>
+
+<div class="card">
+<h2>🏆 Klasemen Sementara</h2><p class="muted">Perbarui otomatis. Skor tertinggi di atas.</p>
+<div id="board"></div>
+<button class="btn green" onclick="resetBoard()" style="background:#fee2e2;color:#991b1b">Hapus Klasemen (Untuk Tes)</button>
+</div>
+</div>
+
+<div class="wrap hide" id="quizWrap"><div class="card">
+<div class="timer" id="timer">⏱ Sisa Waktu: 10:00</div>
+<h2 id="qTitle" style="margin-top:15px">Soal 1 / 10</h2>
+<div id="qBox"></div>
+<button class="btn blue" onclick="nextQ()">Soal Berikutnya →</button>
+</div></div>
+
+<div class="wrap hide" id="hasilWrap"><div class="card" style="text-align:center">
+<h2>🎉 Ujian Selesai!</h2><p class="muted" id="hasilText"></p>
+<h1 id="skorAkhir" style="color:#2563eb;font-size:48px;margin:10px 0">0</h1>
+<button class="btn blue" onclick="location.reload()">🔙 Kembali ke Beranda</button>
+</div></div>
+
+<script>
+const soal=[
+{q:"Apa arti dari 你好 (nǐ hǎo)?",o:["Selamat pagi","Halo / Apa kabar","Terima kasih","Selamat tinggal"],j:1},
+{q:"Bagaimana cara mengucapkan 'Terima Kasih' dalam Mandarin?",o:["Zàijiàn","Nǐ hǎo","Xièxie","Duìbuqǐ"],j:2},
+{q:"Angka '一' (yī) artinya?",o:["Dua","Tiga","Satu","Sepuluh"],j:2},
+{q:"Apa pinyin dari kata 'Air' 水?",o:["Shuǐ","Chá","Fàn","Mǎ"],j:0},
+{q:"'Wǒ ài nǐ' artinya?",o:["Aku lapar","Aku cinta kamu","Aku pulang","Aku belajar"],j:1},
+{q:"Warna merah dalam Mandarin adalah?",o:["Lán sè","Hóng sè","Lǜ sè","Bái sè"],j:1},
+{q:"Apa arti dari 再见 (zàijiàn)?",o:["Selamat datang","Sampai jumpa","Selamat makan","Maaf"],j:1},
+{q:"'Māma' (妈妈) artinya?",o:["Papa","Kakak","Mama / Ibu","Nenek"],j:2},
+{q:"Angka 10 dalam Mandarin adalah?",o:["Jiǔ","Bā","Shí","Qī"],j:2},
+{q:"'Hǎo chī' (好吃) artinya?",o:["Enak / Lezat","Cepat","Mahal","Panas"],j:0}
+];
+let idx=0, benar=0, pilih=-1, sisa=600, timerInt, startTime;
+let nama="", kelas="";
+
+function renderBoard(){
+let data=JSON.parse(localStorage.getItem('mandarinBoard')||'[]');
+data.sort((a,b)=>b.skor-a.skor);
+let h='<table><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th></tr>';
+if(data.length==0) h+='<tr><td colspan=4 style="text-align:center;color:#999">Belum ada yang mengerjakan. Jadilah yang pertama!</td></tr>';
+data.slice(0,10).forEach((d,i)=>{h+=`<tr><td>${i+1}</td><td><b>${d.nama}</b></td><td style="font-size:12px">${d.kelas}</td><td><b>${d.skor.toLocaleString()}</b></td></tr>`});
+h+='</table>'; document.getElementById('board').innerHTML=h;
+}
+renderBoard();
+function resetBoard(){localStorage.removeItem('mandarinBoard');renderBoard();}
+
+function mulai(){
+nama=document.getElementById('nama').value.trim();
+kelas=document.getElementById('kelas').value;
+if(!nama){alert('Isi nama dulu ya!');return;}
+document.getElementById('home').classList.add('hide');
+document.getElementById('quizWrap').classList.remove('hide');
+startTime=Date.now();
+timerInt=setInterval(()=>{
+sisa--; let m=Math.floor(sisa/60), s=sisa%60;
+document.getElementById('timer').innerText=`⏱ Sisa Waktu: ${m}:${s<10?'0':''}${s}`;
+if(sisa<=0){selesai();}
+},1000);
+tampilSoal();
+}
+function tampilSoal(){
+pilih=-1;
+document.getElementById('qTitle').innerText=`Soal ${idx+1} / ${soal.length} - ${kelas}`;
+let h=`<div class="q"><b>${soal[idx].q}</b>`;
+soal[idx].o.forEach((o,i)=>{h+=`<button class="opt" onclick="pilihJawab(${i},this)">${String.fromCharCode(65+i)}. ${o}</button>`});
+h+='</div>'; document.getElementById('qBox').innerHTML=h;
+}
+function pilihJawab(i,el){pilih=i; document.querySelectorAll('.opt').forEach(e=>e.classList.remove('sel')); el.classList.add('sel');}
+function nextQ(){
+if(pilih==-1){alert('Pilih jawaban dulu!');return;}
+if(pilih==soal[idx].j) benar++;
+idx++;
+if(idx>=soal.length) selesai(); else tampilSoal();
+}
+function selesai(){
+clearInterval(timerInt);
+let waktuPakai=Math.floor((Date.now()-startTime)/1000);
+let bonus=Math.max(0, 25000 - Math.floor(waktuPakai*20));
+let skor=benar*3000 + bonus;
+document.getElementById('quizWrap').classList.add('hide');
+document.getElementById('hasilWrap').classList.remove('hide');
+document.getElementById('skorAkhir').innerText=skor.toLocaleString();
+document.getElementById('hasilText').innerHTML=`<b>${nama}</b> - ${kelas}<br>Benar <b>${benar} dari ${soal.length}</b> soal<br>Bonus Kecepatan: +${bonus.toLocaleString()}<br>Waktu: ${Math.floor(waktuPakai/60)} menit ${waktuPakai%60} detik`;
+let data=JSON.parse(localStorage.getItem('mandarinBoard')||'[]');
+data.push({nama,kelas,skor}); localStorage.setItem('mandarinBoard',JSON.stringify(data));
+}
+</script>
+</body>
+</html>
