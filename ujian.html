@@ -149,7 +149,7 @@ function tampilSoal(){pilih=-1; document.getElementById('qTitle').innerText=`Soa
 function pilihJawab(i,el){pilih=i; document.querySelectorAll('.opt').forEach(e=>e.classList.remove('sel')); el.classList.add('sel');}
 function nextQ(){if(pilih==-1){alert('Pilih jawaban dulu!');return;} if(pilih==soal[idx].j) benar++; idx++; if(idx>=soal.length) selesai(); else tampilSoal();}
 function selesai(){clearInterval(timerInt); let waktuPakai=Math.floor((Date.now()-startTime)/1000); let bonus=Math.max(0, 25000 - Math.floor(waktuPakai*20)); let skor=benar*3000 + bonus; let waktuStr=Math.floor(waktuPakai/60)+" menit "+(waktuPakai%60)+" detik"; document.getElementById('quizWrap').classList.add('hide'); document.getElementById('hasilWrap').classList.remove('hide'); document.getElementById('skorAkhir').innerText=skor.toLocaleString(); document.getElementById('hasilText').innerHTML=`<b>${nama}</b> - ${kelasLabel}<br>Benar <b>${benar} dari ${soal.length}</b> soal<br>Bonus Kecepatan: +${bonus.toLocaleString()}<br>Waktu: ${waktuStr}`; let data=JSON.parse(localStorage.getItem('mandarinBoard')||'[]'); data.push({nama,kelas:kelasLabel,skor}); localStorage.setItem('mandarinBoard',JSON.stringify(data));
-fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({nama:nama,kelas:kelasLabel,benar:benar+" dari "+soal.length,skor:skor,waktu:waktuStr,bonus:bonus})}).catch(e=>{});
+fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({nama:nama,kelas:kelasLabel,benar:benar+" dari "+soal.length,skor:skor,waktu:waktuStr,bonus:bonus})}).catch(e=>{});
 }
 </script>
 </body>
