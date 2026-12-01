@@ -18,8 +18,8 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 .info{background:#f8fafc;border-radius:12px;padding:14px;margin-top:16px;font-size:14px;line-height:1.8}
 .badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;color:#666} td,th{padding:10px 4px;border-bottom:1px solid #eee}
-.q{margin:18px 0}.q b{display:block;margin-bottom:8px}
-.opt{display:block;width:100%;text-align:left;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;background:#fff;cursor:pointer}
+.q{margin:18px 0}.q b{display:block;margin-bottom:8px;font-size:17px}
+.opt{display:block;width:100%;text-align:left;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;background:#fff;cursor:pointer;font-size:15px}
 .opt:hover{border-color:#2563eb}.opt.sel{background:#dbeafe;border-color:#2563eb;font-weight:700}
 .timer{background:#fef2f2;color:#dc2626;text-align:center;padding:10px;border-radius:10px;font-weight:800}
 .hide{display:none}
@@ -33,28 +33,27 @@ table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;col
 <div class="card">
 <span class="badge">✦ SISTEM EVALUASI MANDARIN</span>
 <h2>Selamat Datang di MandarinArena!</h2>
-<p class="muted">Ujian Mandarin interaktif dari Laoshi Hendera Chen Lemao. Jawab dengan cepat dan tepat untuk meraih skor tertinggi dan naik ke puncak klasemen!</p>
+<p class="muted">Ujian Mandarin interaktif dari Laoshi Hendera Chen Lemao. Pilih kelasmu, jawab cepat dan tepat untuk naik ke puncak klasemen!</p>
 <label>Nama Lengkap</label><input id="nama" placeholder="Contoh: Budi Santoso">
 <label>Pilih Kelas / Ujian</label>
-<select id="kelas">
-<option>Kelas Anak - Kosakata Dasar</option>
-<option>Kelas Remaja - Kosakata & Pinyin</option>
-<option>Kelas Dewasa - Percakapan</option>
-<option>HSK 1 - Ujian Level 1</option>
-<option>HSK 2 - Ujian Level 2</option>
+<select id="kelas" onchange="updateInfo()">
+<option value="anak">Kelas Anak - Kosakata Dasar</option>
+<option value="remaja">Kelas Remaja - Kosakata & Pinyin</option>
+<option value="dewasa">Kelas Dewasa - Percakapan</option>
+<option value="hsk1">HSK 1 - Ujian Level 1</option>
+<option value="hsk2">HSK 2 - Ujian Level 2</option>
 </select>
 <label>No. Absen (Opsional)</label><input id="absen" placeholder="Contoh: 5">
 <button class="btn blue" onclick="mulai()">▶ Mulai Mengerjakan Ujian</button>
-<div class="info">
-<b>📋 Informasi Ujian Demo:</b><br>
-• <b>10</b> Butir Soal Pilihan Ganda<br>
-• Waktu: <b>10 Menit</b><br>
-• Skor Dasar: <b>3.000 / Soal Benar</b><br>
-• Bonus Kecepatan Maks: <b>+25.000</b> (Makin cepat, makin besar!)<br>
-• Nilai langsung masuk Klasemen di kanan
+<div class="info" id="infoBox">
+<b>📋 Informasi Ujian:</b><br>
+- <b>10</b> Butir Soal Pilihan Ganda<br>
+- Waktu: <b>10 Menit</b><br>
+- Skor Dasar: <b>3.000 / Soal Benar</b><br>
+- Bonus Kecepatan Maks: <b>+25.000</b><br>
+- <span id="infoSoal">Kelas Anak: Soal gambar, angka, warna & hewan yang gampang!</span>
 </div>
 </div>
-
 <div class="card">
 <h2>🏆 Klasemen Sementara</h2><p class="muted">Perbarui otomatis. Skor tertinggi di atas.</p>
 <div id="board"></div>
@@ -76,21 +75,74 @@ table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;col
 </div></div>
 
 <script>
-const soal=[
-{q:"Apa arti dari 你好 (nǐ hǎo)?",o:["Selamat pagi","Halo / Apa kabar","Terima kasih","Selamat tinggal"],j:1},
-{q:"Bagaimana cara mengucapkan 'Terima Kasih' dalam Mandarin?",o:["Zàijiàn","Nǐ hǎo","Xièxie","Duìbuqǐ"],j:2},
-{q:"Angka '一' (yī) artinya?",o:["Dua","Tiga","Satu","Sepuluh"],j:2},
-{q:"Apa pinyin dari kata 'Air' 水?",o:["Shuǐ","Chá","Fàn","Mǎ"],j:0},
-{q:"'Wǒ ài nǐ' artinya?",o:["Aku lapar","Aku cinta kamu","Aku pulang","Aku belajar"],j:1},
-{q:"Warna merah dalam Mandarin adalah?",o:["Lán sè","Hóng sè","Lǜ sè","Bái sè"],j:1},
-{q:"Apa arti dari 再见 (zàijiàn)?",o:["Selamat datang","Sampai jumpa","Selamat makan","Maaf"],j:1},
-{q:"'Māma' (妈妈) artinya?",o:["Papa","Kakak","Mama / Ibu","Nenek"],j:2},
-{q:"Angka 10 dalam Mandarin adalah?",o:["Jiǔ","Bā","Shí","Qī"],j:2},
-{q:"'Hǎo chī' (好吃) artinya?",o:["Enak / Lezat","Cepat","Mahal","Panas"],j:0}
-];
-let idx=0, benar=0, pilih=-1, sisa=600, timerInt, startTime;
-let nama="", kelas="";
-
+const bank={
+anak:[
+{q:"🍎 Apa nama buah ini dalam Mandarin? 苹果 (píngguǒ)",o:["Pisang","Apel","Jeruk","Anggur"],j:1},
+{q:"🐶 Hewan ini dalam Mandarin adalah 狗 (gǒu). Artinya?",o:["Kucing","Ayam","Anjing","Bebek"],j:2},
+{q:"Angka 2 dalam Mandarin adalah?",o:["一 (yī)","二 (èr)","三 (sān)","四 (sì)"],j:1},
+{q:"Warna 🟥 merah adalah?",o:["蓝色 lán sè","绿色 lǜ sè","红色 hóng sè","白色 bái sè"],j:2},
+{q:"'Mama' dalam Mandarin?",o:["爸爸 bàba","妈妈 māma","哥哥 gēge","妹妹 mèimei"],j:1},
+{q:"☀️ Matahari dalam Mandarin adalah?",o:["月亮 yuèliang","太阳 tàiyáng","星星 xīngxing","云朵 yúnduǒ"],j:1},
+{q:"Apa arti '你好'?",o:["Halo","Terima kasih","Maaf","Selamat tinggal"],j:0},
+{q:"🐱 Kucing dalam Mandarin?",o:["狗 gǒu","鸟 niǎo","猫 māo","鱼 yú"],j:2},
+{q:"'一 + 一 = ?' Dalam Mandarin jawabannya?",o:["一 yī","二 èr","三 sān","四 sì"],j:1},
+{q:"🍚 'Makan nasi' dalam Mandarin?",o:["喝水 hē shuǐ","吃饭 chī fàn","睡觉 shuì jiào","看书 kàn shū"],j:1}
+],
+remaja:[
+{q:"Pinyin yang benar untuk 'Belajar' 学习 adalah?",o:["xuéxí","xuéxì","xuèxí","xuéxī"],j:0},
+{q:"Apa arti dari '学校' (xuéxiào)?",o:["Rumah Sakit","Sekolah","Toko Buku","Pasar"],j:1},
+{q:"'Wǒ shì xuéshēng' artinya?",o:["Saya adalah guru","Saya adalah murid","Saya adalah dokter","Saya adalah ayah"],j:1},
+{q:"Lawan kata dari '大' (dà = besar) adalah?",o:["高 gāo","小 xiǎo","多 duō","长 cháng"],j:1},
+{q:"Bagaimana mengucapkan 'Jam berapa sekarang?'",o:["Nǐ hǎo ma?","Jǐ diǎn le?","Nǐ jiào shénme?","Nǐ chī le ma?"],j:1},
+{q:"'Pengyou' 朋友 artinya?",o:["Keluarga","Teman","Guru","Tetangga"],j:1},
+{q:"Angka 15 dalam Mandarin adalah?",o:["十 shí","十五 shíwǔ","五十 wǔshí","五 wǔ"],j:1},
+{q:"'Wǒ xǐhuān chàng gē' artinya?",o:["Aku suka menari","Aku suka menyanyi","Aku suka berenang","Aku suka membaca"],j:1},
+{q:"Kata '很' (hěn) artinya?",o:["Tidak","Juga","Sangat","Sudah"],j:2},
+{q:"'Jīntiān tiānqì hěn hǎo' artinya?",o:["Hari ini cuaca sangat bagus","Kemarin hujan deras","Besok saya pergi","Saya lapar sekali"],j:0}
+],
+dewasa:[
+{q:"Kalau mau pesan makanan di restoran, kita bilang?",o:["Wǒ yào diǎn cài","Wǒ yào shuì jiào","Wǒ yào huí jiā","Wǒ yào kàn diànyǐng"],j:0},
+{q:"'Qǐngwèn, xǐshǒujiān zài nǎr?' Artinya?",o:["Permisi, di mana toilet?","Permisi, berapa harganya?","Permisi, jam berapa?","Permisi, di mana stasiun?"],j:0},
+{q:"Lawan bicara bilang 'Duōshao qián?' Dia menanyakan?",o:["Namamu siapa?","Berapa harganya?","Kamu dari mana?","Kamu sudah makan?"],j:1},
+{q:"'Wǒ xiǎng mǎi liǎng zhāng piào' Artinya?",o:["Saya mau beli dua tiket","Saya mau jual dua buku","Saya mau pinjam dua pena","Saya mau makan dua mangkok"],j:0},
+{q:"Saat di kantor, 'Kāihuì' 开会 artinya?",o:["Libur","Rapat","Lembur","Gajian"],j:1},
+{q:"'Wǒ míngtiān yǒu shì, bù néng lái' Artinya?",o:["Besok saya ada urusan, tidak bisa datang","Kemarin saya sakit, tidak bisa tidur","Hari ini saya sibuk, tidak bisa makan","Lusa saya libur, bisa jalan-jalan"],j:0},
+{q:"Kalau mau bilang 'Tolong bicara pelan-pelan', kita bilang?",o:["Qǐng shuō màn yìdiǎn","Qǐng shuō kuài yìdiǎn","Qǐng zuò xià","Qǐng hē shuǐ"],j:0},
+{q:"'Diànyǐng hěn yǒuyìsi' Artinya filmnya?",o:["Sangat membosankan","Sangat menarik","Sangat mahal","Sangat panjang"],j:1},
+{q:"'Wǒ zhù zài Yǎjiādá' Artinya?",o:["Saya kerja di Jakarta","Saya tinggal di Jakarta","Saya lahir di Jakarta","Saya pergi ke Jakarta"],j:1},
+{q:"Saat belanja, 'Piányi yìdiǎn ba!' Artinya?",o:["Lebih mahal dong!","Murahin dikit dong!","Bungkusin dong!","Tolong antar dong!"],j:1}
+],
+hsk1:[
+{q:"Pilih hanzi yang benar untuk 'nǐ hǎo'?",o:["你好","您好","你们","你吗"],j:0},
+{q:"'Wǒ jiào Lǐ Míng' Artinya?",o:["Saya teman Li Ming","Nama saya Li Ming","Saya pergi dengan Li Ming","Saya suka Li Ming"],j:1},
+{q:"Manakah yang BUKAN angka?",o:["三 sān","七 qī","九 jiǔ","月 yuè"],j:3},
+{q:"'Tā shì wǒ de péngyou' - 'tā' di sini artinya?",o:["Dia (laki/perempuan)","Saya","Kamu","Mereka"],j:0},
+{q:"'Jīntiān shì xīngqī jǐ?' Menanyakan?",o:["Hari ini tanggal berapa?","Hari ini hari apa?","Hari ini cuaca bagaimana?","Hari ini jam berapa?"],j:1},
+{q:"Pasangan yang benar: 'Bàba' - ?",o:["Ibu","Ayah","Kakak laki-laki","Adik perempuan"],j:1},
+{q:"'Wǒ ài hē chá' - 'chá' adalah?",o:["Kopi","Susu","Teh","Jus"],j:2},
+{q:"'Zhè shì shénme?' Artinya?",o:["Ini siapa?","Ini apa?","Ini di mana?","Ini berapa?"],j:1},
+{q:"'Wǒ bù shì lǎoshī' Artinya?",o:["Saya adalah guru","Saya bukan guru","Saya mau jadi guru","Saya suka guru"],j:1},
+{q:"Lengkapi: 'Wǒ ___ Zhōngguó rén' (Saya orang China)",o:["shì","zài","yǒu","shì ma"],j:0}
+],
+hsk2:[
+{q:"'Zuótiān wǒ méi qù shàng kè, yīnwèi wǒ bìng le' - Kenapa dia tidak masuk?",o:["Karena hujan","Karena sakit","Karena libur","Karena ada tamu"],j:1},
+{q:"Pilih kalimat yang benar menggunakan '比' (bǐ = lebih dari):",o:["Tā bǐ wǒ gāo","Tā gāo bǐ wǒ","Tā bǐ gāo wǒ","Wǒ bǐ tā de gāo"],j:0},
+{q:"'Suīrán hěn lèi, dànshì wǒ háishì yào qù' Artinya?",o:["Walaupun capek, tapi saya tetap mau pergi","Karena capek, saya tidak pergi","Kalau capek, saya pergi","Capek jadi saya pergi"],j:0},
+{q:"Kata 'Yǐjīng' 已经 artinya?",o:["Belum","Akan","Sudah","Sedang"],j:2},
+{q:"'Nǐ zuì xǐhuān nǎ ge chéngshì?' - 'nǎ ge' menanyakan?",o:["Kapan","Yang mana","Kenapa","Bagaimana"],j:1},
+{q:"'Wǒ dǎsuàn míngnián qù Běijīng lǚyóu' - 'dǎsuàn' artinya?",o:["Sudah pernah","Berencana","Baru saja","Tidak sengaja"],j:1},
+{q:"'Tā pǎo de hěn kuài' - 'de' di sini menunjukkan?",o:["Kepemilikan","Keterangan cara / hasil","Tujuan","Waktu"],j:1},
+{q:"'Bāng wǒ yíxià, hǎo ma?' Artinya?",o:["Temani saya sebentar, ya?","Bantu saya sebentar, ya?","Tunggu saya sebentar, ya?","Lihat saya sebentar, ya?"],j:1},
+{q:"'Diànyǐng kāishǐ le, kuài jìnqù ba!' Artinya filmnya?",o:["Sudah selesai","Baru mulai / akan mulai","Dibatalkan","Sangat bagus"],j:1},
+{q:"Pilih yang benar: 'Wǒ ___ tā sān nián le' (Saya sudah kenal dia 3 tahun)",o:["rènshi","rènshi le","yǐjīng rènshi","yǐjīng rènshi le"],j:1}
+]
+};
+let soal=[], idx=0, benar=0, pilih=-1, sisa=600, timerInt, startTime, nama="", kelasKey="", kelasLabel="";
+function updateInfo(){
+let v=document.getElementById('kelas').value;
+let txt={anak:"Kelas Anak: Soal gambar, angka, warna & hewan yang gampang!",remaja:"Kelas Remaja: Soal pinyin, kosakata sekolah & hobi!",dewasa:"Kelas Dewasa: Soal percakapan di restoran, kantor & belanja!",hsk1:"HSK 1: Soal dasar HSK 1 - hanzi, angka, keluarga & kata ganti!",hsk2:"HSK 2: Soal level HSK 2 - tata bahasa 比, 已经, 虽然...!"};
+document.getElementById('infoSoal').innerText=txt[v];
+}
 function renderBoard(){
 let data=JSON.parse(localStorage.getItem('mandarinBoard')||'[]');
 data.sort((a,b)=>b.skor-a.skor);
@@ -101,47 +153,22 @@ h+='</table>'; document.getElementById('board').innerHTML=h;
 }
 renderBoard();
 function resetBoard(){localStorage.removeItem('mandarinBoard');renderBoard();}
-
 function mulai(){
 nama=document.getElementById('nama').value.trim();
-kelas=document.getElementById('kelas').value;
+let sel=document.getElementById('kelas');
+kelasKey=sel.value; kelasLabel=sel.options[sel.selectedIndex].text;
 if(!nama){alert('Isi nama dulu ya!');return;}
+soal=bank[kelasKey];
 document.getElementById('home').classList.add('hide');
 document.getElementById('quizWrap').classList.remove('hide');
 startTime=Date.now();
-timerInt=setInterval(()=>{
-sisa--; let m=Math.floor(sisa/60), s=sisa%60;
-document.getElementById('timer').innerText=`⏱ Sisa Waktu: ${m}:${s<10?'0':''}${s}`;
-if(sisa<=0){selesai();}
-},1000);
+timerInt=setInterval(()=>{sisa--; let m=Math.floor(sisa/60), s=sisa%60; document.getElementById('timer').innerText=`⏱ Sisa Waktu: ${m}:${s<10?'0':''}${s}`; if(sisa<=0){selesai();}},1000);
 tampilSoal();
 }
-function tampilSoal(){
-pilih=-1;
-document.getElementById('qTitle').innerText=`Soal ${idx+1} / ${soal.length} - ${kelas}`;
-let h=`<div class="q"><b>${soal[idx].q}</b>`;
-soal[idx].o.forEach((o,i)=>{h+=`<button class="opt" onclick="pilihJawab(${i},this)">${String.fromCharCode(65+i)}. ${o}</button>`});
-h+='</div>'; document.getElementById('qBox').innerHTML=h;
-}
+function tampilSoal(){pilih=-1; document.getElementById('qTitle').innerText=`Soal ${idx+1} / ${soal.length} - ${kelasLabel}`; let h=`<div class="q"><b>${soal[idx].q}</b>`; soal[idx].o.forEach((o,i)=>{h+=`<button class="opt" onclick="pilihJawab(${i},this)">${String.fromCharCode(65+i)}. ${o}</button>`}); h+='</div>'; document.getElementById('qBox').innerHTML=h;}
 function pilihJawab(i,el){pilih=i; document.querySelectorAll('.opt').forEach(e=>e.classList.remove('sel')); el.classList.add('sel');}
-function nextQ(){
-if(pilih==-1){alert('Pilih jawaban dulu!');return;}
-if(pilih==soal[idx].j) benar++;
-idx++;
-if(idx>=soal.length) selesai(); else tampilSoal();
-}
-function selesai(){
-clearInterval(timerInt);
-let waktuPakai=Math.floor((Date.now()-startTime)/1000);
-let bonus=Math.max(0, 25000 - Math.floor(waktuPakai*20));
-let skor=benar*3000 + bonus;
-document.getElementById('quizWrap').classList.add('hide');
-document.getElementById('hasilWrap').classList.remove('hide');
-document.getElementById('skorAkhir').innerText=skor.toLocaleString();
-document.getElementById('hasilText').innerHTML=`<b>${nama}</b> - ${kelas}<br>Benar <b>${benar} dari ${soal.length}</b> soal<br>Bonus Kecepatan: +${bonus.toLocaleString()}<br>Waktu: ${Math.floor(waktuPakai/60)} menit ${waktuPakai%60} detik`;
-let data=JSON.parse(localStorage.getItem('mandarinBoard')||'[]');
-data.push({nama,kelas,skor}); localStorage.setItem('mandarinBoard',JSON.stringify(data));
-}
+function nextQ(){if(pilih==-1){alert('Pilih jawaban dulu!');return;} if(pilih==soal[idx].j) benar++; idx++; if(idx>=soal.length) selesai(); else tampilSoal();}
+function selesai(){clearInterval(timerInt); let waktuPakai=Math.floor((Date.now()-startTime)/1000); let bonus=Math.max(0, 25000 - Math.floor(waktuPakai*20)); let skor=benar*3000 + bonus; document.getElementById('quizWrap').classList.add('hide'); document.getElementById('hasilWrap').classList.remove('hide'); document.getElementById('skorAkhir').innerText=skor.toLocaleString(); document.getElementById('hasilText').innerHTML=`<b>${nama}</b> - ${kelasLabel}<br>Benar <b>${benar} dari ${soal.length}</b> soal<br>Bonus Kecepatan: +${bonus.toLocaleString()}<br>Waktu: ${Math.floor(waktuPakai/60)} menit ${waktuPakai%60} detik`; let data=JSON.parse(localStorage.getItem('mandarinBoard')||'[]'); data.push({nama,kelas:kelasLabel,skor}); localStorage.setItem('mandarinBoard',JSON.stringify(data));}
 </script>
 </body>
 </html>
