@@ -1,128 +1,22 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hendera Chen Lemao | Guru Mandarin</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#FFF9F0;color:#222}
-  header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:14px 5%}
-  nav{display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto}
-  .logo{font-weight:900;font-size:22px;line-height:1.1}
-  .logo small{display:block;color:#C1272D;font-size:13px;letter-spacing:1px;font-weight:700}
-  nav ul{display:flex;gap:26px;list-style:none;align-items:center}
-  nav a{text-decoration:none;color:#333;font-weight:600}
-  nav a.active{color:#C1272D}
-  .btn-red{background:#C1272D;color:#fff!important;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700}
-  .hero{max-width:1150px;margin:28px auto;background:#C1272D;color:#fff;border-radius:24px;padding:36px 40px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
-  .hero-text{flex:1;min-width:320px;z-index:2}
-  .badge{background:#FFD700;color:#6b0000;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800}
-  h1{font-size:48px;line-height:1.05;margin:16px 0}
-  .hero p{opacity:.95;font-size:16px}
-  .hero-btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-  .btn-gold{background:#FFD700;color:#6b0000!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:800}
-  .btn-white{border:2px solid #fff;color:#fff;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:700}
-  .stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
-  .stats b{display:block;font-size:22px}
-  .stats span{font-size:13px;opacity:.85}
-  .hero-img{width:330px;height:360px;background:#FFD700;padding:8px;border-radius:24px;z-index:2}
-  .hero-img img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-  .wave{height:8px;background:repeating-linear-gradient(45deg,#FFD700 0 12px,#C1272D 12px 24px);border-radius:99px;margin:0 5%;max-width:1150px;margin:auto}
-  section{max-width:1150px;margin:48px auto;padding:0 5%}
-  .center{text-align:center}
-  h2{font-size:32px;color:#C1272D;margin-bottom:6px}
-  .desc{color:#777;margin-bottom:24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.06);border-top:4px solid #FFD700}
-  .card h3{margin-bottom:8px}
-  .tag{display:inline-block;background:#FFF0E0;color:#C1272D;padding:5px 11px;border-radius:999px;font-size:12px;margin:5px 5px 0 0;font-weight:700}
-  .price{color:#C1272D;font-weight:900;font-size:20px;margin-top:10px}
-  .testi{background:#FFF3E0;border-left:5px solid #FFD700}
-  .stars{color:#FFB800;font-size:18px}
-  .cta{background:#C1272D;color:#fff;border-radius:24px;padding:36px;text-align:center}
-  .cta h2{color:#fff}
-  footer{background:#1a1a1a;color:#ddd;text-align:center;padding:28px;margin-top:40px}
-  footer a{color:#FFD700;text-decoration:none}
-  @media(max-width:650px){h1{font-size:34px} nav ul{display:none} .hero-img{width:100%}}
-</style>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hendera Chen Lemao - Guru Mandarin</title>
+<style>body{margin:0;font-family:Arial;background:#FFF8E1;color:#333}header{background:#C1272D;color:#fff;padding:20px;text-align:center}header h1{margin:0}header p{color:#FFD700}.hero{background:#C1272D;color:#fff;text-align:center;padding:40px 20px}.hero img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:5px solid #FFD700}.btn{display:inline-block;margin:8px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none}.yellow{background:#FFD700;color:#C1272D}.green{background:#25D366;color:#fff}.pink{background:#E1306C;color:#fff}.section{padding:30px 20px;max-width:800px;margin:auto}.card{background:#fff;border:2px solid #FFD700;border-radius:16px;padding:20px;margin:12px 0}.cta{background:#C1272D;color:#fff;text-align:center;padding:30px 20px}.cta a{color:#FFD700;font-weight:700}footer{text-align:center;padding:20px;font-size:13px}</style></head>
 <body>
-
-<header><nav>
-  <div class="logo">Hendera Chen Lemao<small>陈老师 • GURU MANDARIN</small></div>
-  <ul>
-    <li><a class="active" href="#beranda">Beranda</a></li>
-    <li><a href="#tentang">Tentang Saya</a></li>
-    <li><a href="#kelas">Kelas</a></li>
-    <li><a href="#testimoni">Testimoni</a></li>
-    <li><a href="#kontak">Kontak</a></li>
-    <li><a class="btn-red" href="https://wa.me/6282120540507">Konsultasi Gratis</a></li>
-  </ul>
-</nav></header>
-
-<div class="hero" id="beranda">
-  <div class="hero-text">
-    <span class="badge">🧧 Guru Bahasa Mandarin • 汉语老师</span>
-    <h1>Belajar Mandarin<br>Jadi Seru & Mudah!</h1>
-    <p>Bersama <b>Laoshi Hendera Chen Lemao</b> - Belajar bahasa Mandarin jadi menyenangkan dengan metode interaktif, lagu, permainan, dan cerita budaya Tionghoa.</p>
-    <div class="hero-btns">
-      <a class="btn-gold" href="#kelas">Mulai Belajar Sekarang →</a>
-      <a class="btn-white" href="#tentang">Kenalan Dulu</a>
-    </div>
-    <div class="stats">
-      <div><b>500+</b><span>Siswa Terbantu</span></div>
-      <div><b>5+ Tahun</b><span>Pengalaman</span></div>
-      <div><b>4.9/5 ⭐</b><span>Rating Siswa</span></div>
-    </div>
-  </div>
-  <div class="hero-img">
-    <img src="foto.jpg" alt="Hendera Chen Lemao">
-  </div>
+<header><h1>Hendera Chen Lemao</h1><p>Guru Mandarin | 汉语老师 | Tangerang</p></header>
+<div class="hero">
+<img src="foto.jpg" alt="Hendera Chen Lemao">
+<h2>Belajar Mandarin Jadi Mudah & Menyenangkan!</h2>
+<p>Untuk Anak, Remaja & Dewasa - Dari Nol Sampai Lancar</p>
+<a class="btn yellow" href="#kelas">Mulai Belajar Sekarang</a><br>
+<a class="btn green" href="https://wa.me/6282120540507">💬 Konsultasi Gratis</a><br>
+<a class="btn pink" href="https://instagram.com/chen_lemao">📸 Instagram @chen_lemao</a>
 </div>
-
-<br><div class="wave"></div>
-
-<section id="tentang" class="center">
-  <h2>Tentang Saya • 关于我</h2>
-  <p class="desc">Kenalan sama Laoshi Hendera yuk!</p>
-  <div class="card" style="text-align:left">
-    <p>Halo! Saya <b>Hendera Chen Lemao (陈乐茂)</b> dari Tangerang, Banten. Saya mengajar Bahasa Mandarin untuk anak SD, SMP, dan SMA.</p><br>
-    <p>Visi saya sederhana: <b>Anak Indonesia harus bisa Mandarin tanpa takut, tanpa bosan.</b> Makanya di kelas saya banyak nyanyi, main game Hanzi, dan cerita soal Imlek, Cap Go Meh, dan budaya Tionghoa.</p><br>
-    <p><span class="tag">Mandarin Anak</span><span class="tag">HSK 1-3</span><span class="tag">Percakapan Sehari-hari</span><span class="tag">Budaya Tionghoa</span><span class="tag">Kaligrafi Dasar</span></p>
-  </div>
-</section>
-
-<section id="kelas">
-  <h2 class="center">Kelas Saya • 我的课程</h2>
-  <p class="desc center">Pilih kelas yang cocok buat kamu!</p>
-  <div class="grid">
-    <div class="card"><div style="font-size:36px">👶</div><h3>Kelas Anak (SD)</h3><p>Belajar Pinyin, Hanzi dasar, lagu anak Mandarin, dan angka. Sambil main!</p><p class="tag">Online / Offline</p><p class="tag">Kelompok & Privat</p><p class="price">Mulai Rp 150rb / bulan</p></div>
-    <div class="card"><div style="font-size:36px">🎓</div><h3>Kelas Remaja (SMP-SMA)</h3><p>Persiapan HSK 1-3, percakapan, pidato Mandarin, dan persiapan lomba.</p><p class="tag">HSK 1-3</p><p class="tag">Lomba Mandarin</p><p class="price">Mulai Rp 200rb / bulan</p></div>
-    <div class="card"><div style="font-size:36px">💼</div><h3>Kelas Dewasa / Bisnis</h3><p>Mandarin untuk kerja, bisnis, dan traveling ke Tiongkok. Fokus percakapan.</p><p class="tag">Bisnis</p><p class="tag">Travel</p><p class="price">Mulai Rp 250rb / bulan</p></div>
-  </div>
-</section>
-
-<section id="testimoni">
-  <h2 class="center">Kata Mereka • 学生评价</h2>
-  <p class="desc center">Apa kata siswa & orang tua?</p>
-  <div class="grid">
-    <div class="card testi"><div class="stars">★★★★★</div><p>"Anak saya sekarang suka banget belajar Mandarin! Pulang sekolah langsung nyanyi lagu Mandarin."</p><br><b>- Mama Andi, Orang Tua Siswa SD</b></div>
-    <div class="card testi"><div class="stars">★★★★★</div><p>"Laoshi Hendera ngajarnya sabar banget, gak bikin ngantuk. HSK 2 saya lulus!"</p><br><b>- Sinta, Siswa SMA</b></div>
-    <div class="card testi"><div class="stars">★★★★★</div><p>"Belajar Mandarin buat bisnis jadi gampang. Sekarang bisa presentasi pakai Mandarin."</p><br><b>- Bapak Rudi, Pengusaha</b></div>
-  </div>
-</section>
-
-<section id="kontak">
-  <div class="cta">
-    <h2>Mau Bisa Mandarin? Yuk Mulai Hari Ini!</h2>
-    <p style="margin:12px 0 22px">Konsultasi gratis, Laoshi bantu pilihkan kelas yang paling pas buat kamu.</p>
-    <a class="btn-gold" href="https://wa.me/6282120540507">Chat WhatsApp Sekarang →</a>
-    <p style="margin-top:18px;font-size:14px"><p style="margin-top:18px;font-size:14px">📍 Tangerang, Banten &nbsp; | &nbsp; 📸 <a href="https://instagram.com/chen_lemao" style="color:#FFD700;font-weight:700" target="_blank">@chen_lemao</a> &nbsp; | &nbsp; 📘 Hendera Chen Lemao</p></p>
-  </div>
-</section>
-
-<footer><p>© 2026 Hendera Chen Lemao • 陈乐茂 • 新年快乐 • Dibuat dengan ❤️ untuk Pendidikan Mandarin</p></footer>
-
-</body>
-</html>
+<div class="section" id="kelas"><h2>📚 Kelas Kami</h2>
+<div class="card"><h3>👶 Kelas Anak (4-12 Tahun)</h3><p>Belajar lewat lagu, gambar & permainan. Seru!</p></div>
+<div class="card"><h3>🧑‍🎓 Kelas Remaja & Ujian</h3><p>Persiapan HSK & ujian sekolah.</p></div>
+<div class="card"><h3>👨‍💼 Kelas Dewasa & Bisnis</h3><p>Mandarin untuk kerja & bisnis.</p></div>
+<div class="card"><h3>💻 Kelas Online / Privat</h3><p>Fleksibel, 1-on-1 via Zoom / WhatsApp.</p></div>
+</div>
+<div class="cta"><h2>Mau Coba Kelas Gratis?</h2><p>Chat Laoshi sekarang!</p><a class="btn green" href="https://wa.me/6282120540507">💬 Chat WhatsApp</a><br><br><p>📍 Tangerang, Banten | 📸 <a href="https://instagram.com/chen_lemao">@chen_lemao</a> | 📘 Hendera Chen Lemao</p></div>
+<footer>© 2026 Hendera Chen Lemao - chenlemao.github.io</footer>
+</body></html>
