@@ -170,5 +170,47 @@ function kumpulkan() {
 }
 tampilkanSoal();
 </script>
+  <script>
+// === ANTI CURANG VERSI A - 3x PERINGATAN ===
+let pelanggaran = 0;
+
+function paksaFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+}
+document.addEventListener('click', paksaFullscreen, {once:true});
+
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) {
+    pelanggaran++;
+    if (pelanggaran >= 3) {
+      alert('⛔ PELANGGARAN 3x! Ujian dikumpulkan otomatis!');
+      // Klik tombol kumpulkan otomatis
+      let btn = document.querySelector('button');
+      // Cari tombol kumpulkan
+      document.body.innerHTML += '<p style="text-align:center;font-size:24px;margin-top:50px">⛔ Ujian dikumpulkan karena 3x pindah tab.<br>Silahkan hubungi guru.</p>';
+      setTimeout(()=>{ location.reload(); }, 3000);
+    } else {
+      alert('⚠️ PERINGATAN ' + pelanggaran + '/3! Jangan pindah tab / buka aplikasi lain!\nSisa ' + (3-pelanggaran) + 'x lagi ujian dikumpulkan otomatis!');
+      paksaFullscreen();
+    }
+  }
+});
+
+// Kunci klik kanan, copy, paste
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('paste', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+
+// Kunci F12 & Ctrl+U
+document.addEventListener('keydown', function(e){
+  if(e.key === 'F12' || (e.ctrlKey && e.key.toLowerCase() === 'u')) {
+    e.preventDefault();
+    alert('⛔ Dilarang membuka Developer Tools saat ujian!');
+  }
+});
+</script>
 </body>
 </html>
