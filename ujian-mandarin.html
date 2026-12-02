@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HydroArena - Ujian Mandarin</title>
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+body { background: #f2f2f2; }
+.header { background: #5b2d8e; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.header b { font-size: 18px; }
+.header span { background: #ff5722; padding: 6px 10px; border-radius: 6px; font-weight: bold; font-size: 13px; }
+.topbar { background: white; padding: 10px 16px; display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid #ddd; }
+.container { display: flex; gap: 16px; padding: 16px; max-width: 1100px; margin: auto; }
+.soal-box { background: white; flex: 2; padding: 20px; border-radius: 10px; }
+.soal-box h3 { color: #5b2d8e; margin-bottom: 8px; }
+.soal-box p { line-height: 1.6; margin-bottom: 14px; font-size: 16px; }
+.opsi { border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; gap: 10px; }
+.opsi:hover { background: #f5f0ff; }
+.opsi.aktif { background: #e8d5ff; border-color: #5b2d8e; font-weight: bold; }
+.nav-soal { display: flex; justify-content: space-between; margin-top: 16px; }
+button { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.btn-prev { background: #eee; }
+.btn-next { background: #5b2d8e; color: white; }
+.btn-kumpul { background: #ff5722; color: white; width: 100%; margin-top: 12px; }
+.panel { background: white; flex: 1; padding: 16px; border-radius: 10px; height: fit-content; }
+.grid-nomor { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.nomor { padding: 10px 0; text-align: center; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; background: #f9f9f9; }
+.nomor.dijawab { background: #4caf50; color: white; }
+.nomor.aktif { border: 2px solid #5b2d8e; }
+.popup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+.popup-box { background: white; padding: 24px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; }
+.hasil { display: none; max-width: 800px; margin: 16px auto; background: white; padding: 20px; border-radius: 12px; }
+.nilai-besar { font-size: 48px; font-weight: bold; color: #5b2d8e; text-align: center; }
+.status { text-align: center; padding: 8px; border-radius: 8px; margin: 12px 0; font-weight: bold; }
+.lulus { background: #e8f5e9; color: #2e7d32; }
+.remedial { background: #ffebee; color: #c62828; }
+@media(max-width: 700px){ .container{ flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<div id="halaman-ujian">
+  <div class="header"><b>HydroArena</b><span id="timer">⏰ 90:00</span></div>
+  <div class="topbar"><span><b>Ujian Bahasa Mandarin</b> - Kelas XI</span><span id="info-jawab">Dijawab: 0 / 3</span></div>
+  <div class="container">
+    <div class="soal-box">
+      <h3 id="judul-soal">Soal #1</h3>
+      <p id="teks-soal"></p>
+      <div id="list-opsi"></div>
+      <div class="nav-soal">
+        <button class="btn-prev" onclick="gantiSoal(-1)">Soal Sebelumnya</button>
+        <button class="btn-next" onclick="gantiSoal(1)">Soal Berikutnya</button>
+      </div>
+    </div>
+    <div class="panel">
+      <b>Navigasi Soal</b>
+      <div class="grid-nomor" id="grid-nomor"></div>
+      <button class="btn-kumpul" onclick="tanyaKumpul()">Kumpulkan Lembar Jawaban</button>
+      <p style="font-size:12px; color:#888; margin-top:8px; text-align:center;">Hijau = sudah dijawab. Klik nomor untuk pindah soal.</p>
+    </div>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3>Kumpulkan Lembar Jawaban?</h3>
+    <p id="teks-popup" style="margin:12px 0; color:#555;"></p>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button style="background:#eee;" onclick="tutupPopup()">Periksa Kembali</button>
+      <button style="background:#ff5722; color:white;" onclick="kumpulkan()">Ya, Kumpulkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="hasil" id="halaman-hasil">
+  <h2 style="text-align:center;">Hasil Ujian</h2>
+  <div class="nilai-besar" id="nilai-akhir">0</div>
+  <div class="status" id="status-lulus"></div>
+  <p style="text-align:center;" id="detail-hasil"></p>
+  <div id="pembahasan"></div>
+  <button class="btn-next" style="width:100%; margin-top:16px;" onclick="location.reload()">Ulangi Ujian</button>
+</div>
+
+<script>
+// ===== LAOSHI EDIT SOAL MANDARIN DI SINI SAJA =====
+const soalData = [
+  {
+    soal: "Apa arti dari kata 姓 (xìng) ?",
+    opsi: ["Marga", "Nama", "Suku", "Panggil", "Alamat"],
+    benar: 0,
+    bahas: "姓 (xìng) artinya Marga / nama keluarga."
+  },
+  {
+    soal: "CONTOH SOAL 2 - Ganti dengan soal Mandarin Laoshi. Apa arti dari kata 你好 (nǐ hǎo) ?",
+    opsi: ["Selamat tinggal", "Halo / Apa kabar", "Terima kasih", "Maaf", "Selamat pagi"],
+    benar: 1,
+    bahas: "你好 (nǐ hǎo) artinya Halo / Apa kabar."
+  },
+  {
+    soal: "CONTOH SOAL 3 - Ganti dengan soal Mandarin Laoshi. Bagaimana cara menulis angka 3 dalam Mandarin?",
+    opsi: ["一", "二", "三", "四", "五"],
+    benar: 2,
+    bahas: "3 dalam Mandarin adalah 三 (sān)."
+  }
+];
+// ===== BATAS EDIT SOAL =====
+
+let index = 0;
+let jawaban = new Array(soalData.length).fill(-1);
+let sisaDetik = 90 * 60;
+setInterval(() => {
+  sisaDetik--;
+  let m = Math.floor(sisaDetik / 60);
+  let d = sisaDetik % 60;
+  document.getElementById('timer').innerText = "⏰ " + m + ":" + (d < 10 ? "0" + d : d);
+}, 1000);
+
+function tampilkanSoal() {
+  let s = soalData[index];
+  document.getElementById('judul-soal').innerText = "Soal #" + (index + 1) + " / " + soalData.length;
+  document.getElementById('teks-soal').innerText = s.soal;
+  let html = "";
+  let huruf = ["A","B","C","D","E"];
+  s.opsi.forEach((o, i) => {
+    let aktif = jawaban[index] === i ? "aktif" : "";
+    html += `<div class="opsi ${aktif}" onclick="pilih(${i})"><b>${huruf[i]}.</b><span>${o}</span></div>`;
+  });
+  document.getElementById('list-opsi').innerHTML = html;
+  let grid = "";
+  soalData.forEach((_, i) => {
+    let cls = jawaban[i] !== -1 ? "dijawab" : "";
+    if (i === index) cls += " aktif";
+    grid += `<div class="nomor ${cls}" onclick="loncat(${i})">${i+1}</div>`;
+  });
+  document.getElementById('grid-nomor').innerHTML = grid;
+  let sudah = jawaban.filter(j => j !== -1).length;
+  document.getElementById('info-jawab').innerText = `Dijawab: ${sudah} / ${soalData.length}`;
+}
+function pilih(i) { jawaban[index] = i; tampilkanSoal(); }
+function gantiSoal(n) { index = Math.max(0, Math.min(soalData.length - 1, index + n)); tampilkanSoal(); }
+function loncat(i) { index = i; tampilkanSoal(); }
+function tanyaKumpul() {
+  let sudah = jawaban.filter(j => j !== -1).length;
+  let belum = soalData.length - sudah;
+  document.getElementById('teks-popup').innerText = `Anda telah menjawab ${sudah} dari ${soalData.length} butir soal (masih terdapat ${belum} butir soal belum dijawab). Yakin ingin menyelesaikan ujian dan mengumpulkan lembar jawaban?`;
+  document.getElementById('popup').style.display = "flex";
+}
+function tutupPopup() { document.getElementById('popup').style.display = "none"; }
+function kumpulkan() {
+  document.getElementById('popup').style.display = "none";
+  document.getElementById('halaman-ujian').style.display = "none";
+  document.getElementById('halaman-hasil').style.display = "block";
+  let benar = 0;
+  let bahasHtml = "<h3 style='margin-top:16px;'>Pembahasan</h3>";
+  soalData.forEach((s, i) => {
+    let jwb = jawaban[i];
+    let ok = jwb === s.benar;
+    if (ok) benar++;
+    bahasHtml += `<div style="border:1px solid #ddd; padding:12px; border-radius:8px; margin-top:8px;"><b>Soal ${i+1} - ${ok ? "✅ Benar" : "❌ Salah"}</b><p style="margin-top:6px;">${s.bahas}</p></div>`;
+  });
+  let nilai = Math.round(benar / soalData.length * 100);
+  document.getElementById('nilai-akhir').innerText = nilai;
+  let st = document.getElementById('status-lulus');
+  if (nilai >= 75) { st.innerText = "SELAMAT, ANDA LULUS!"; st.className = "status lulus"; }
+  else { st.innerText = "REMEDIAL - Nilai di bawah KKM (75)"; st.className = "status remedial"; }
+  document.getElementById('detail-hasil').innerText = `Benar ${benar} dari ${soalData.length} soal`;
+  document.getElementById('pembahasan').innerHTML = bahasHtml;
+  window.scrollTo(0,0);
+}
+tampilkanSoal();
+</script>
+</body>
+</html>
