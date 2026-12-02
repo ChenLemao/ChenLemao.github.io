@@ -171,46 +171,45 @@ function kumpulkan() {
 tampilkanSoal();
 </script>
   <script>
-// === ANTI CURANG VERSI A - 3x PERINGATAN ===
-let pelanggaran = 0;
+<script>
+// === ANTI CURANG VERSI A - FIX FINAL, GAK NGULANG LAGI ===
+let pelanggaran = parseInt(localStorage.getItem('pelanggaran_ujian') || '0');
 
-function paksaFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(()=>{});
+// Kalau sudah pernah kena 3x, langsung kunci dari awal
+if (localStorage.getItem('ujian_diblokir') === 'ya') {
+  document.body.innerHTML = '<div style="text-align:center;padding:60px 20px;font-family:sans-serif"><h1 style="font-size:50px">⛔</h1><h2>Ujian Dikumpulkan Otomatis</h2><p>Kamu sudah 3x pindah tab / buka aplikasi lain saat ujian.</p><p>Silahkan hubungi guru untuk membuka kembali.</p><p style="color:#888">Kode: DIBLOKIR-3X</p></div>';
+  throw new Error('Diblokir');
+}
+
+function kenaCurang() {
+  pelanggaran++;
+  localStorage.setItem('pelanggaran_ujian', pelanggaran);
+
+  if (pelanggaran >= 3) {
+    localStorage.setItem('ujian_diblokir', 'ya');
+    alert('⛔ PELANGGARAN 3x! Ujian dikumpulkan otomatis!');
+    // Langsung tampilkan layar terkunci, TANPA reload
+    document.body.innerHTML = '<div style="text-align:center;padding:60px 20px;font-family:sans-serif"><h1 style="font-size:50px">⛔</h1><h2>Ujian Dikumpulkan Otomatis</h2><p>Kamu sudah 3x pindah tab / buka aplikasi lain saat ujian.</p><p>Silahkan hubungi guru untuk membuka kembali.</p><p style="color:#888">Nilai sudah tersimpan.</p></div>';
+  } else {
+    alert('⚠️ PERINGATAN ' + pelanggaran + '/3! Jangan pindah tab / buka aplikasi lain!\nSisa ' + (3-pelanggaran) + 'x lagi ujian dikumpulkan otomatis!');
   }
 }
-document.addEventListener('click', paksaFullscreen, {once:true});
+
+let sudahKena = false;
+function deteksiCurang() {
+  if (sudahKena) return;
+  sudahKena = true;
+  setTimeout(()=>{ sudahKena = false; }, 1000);
+  kenaCurang();
+}
 
 document.addEventListener('visibilitychange', function() {
-  if (document.hidden) {
-    pelanggaran++;
-    if (pelanggaran >= 3) {
-      alert('⛔ PELANGGARAN 3x! Ujian dikumpulkan otomatis!');
-      // Klik tombol kumpulkan otomatis
-      let btn = document.querySelector('button');
-      // Cari tombol kumpulkan
-      document.body.innerHTML += '<p style="text-align:center;font-size:24px;margin-top:50px">⛔ Ujian dikumpulkan karena 3x pindah tab.<br>Silahkan hubungi guru.</p>';
-      setTimeout(()=>{ location.reload(); }, 3000);
-    } else {
-      alert('⚠️ PERINGATAN ' + pelanggaran + '/3! Jangan pindah tab / buka aplikasi lain!\nSisa ' + (3-pelanggaran) + 'x lagi ujian dikumpulkan otomatis!');
-      paksaFullscreen();
-    }
-  }
+  if (document.hidden) deteksiCurang();
+});
+window.addEventListener('blur', function() {
+  deteksiCurang();
 });
 
-// Kunci klik kanan, copy, paste
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('copy', e => e.preventDefault());
-document.addEventListener('paste', e => e.preventDefault());
-document.addEventListener('cut', e => e.preventDefault());
-
-// Kunci F12 & Ctrl+U
-document.addEventListener('keydown', function(e){
-  if(e.key === 'F12' || (e.ctrlKey && e.key.toLowerCase() === 'u')) {
-    e.preventDefault();
-    alert('⛔ Dilarang membuka Developer Tools saat ujian!');
-  }
-});
 </script>
-</body>
-</html>
