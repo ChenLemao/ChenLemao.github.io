@@ -39,6 +39,7 @@ footer{text-align:center;padding:20px;font-size:13px;background:#fff}
 <p>Untuk Anak, Remaja & Dewasa - Dari Nol Sampai Lancar. Metode belajar yang seru, interaktif, dan disesuaikan dengan kebutuhan Anda.</p><br>
 <a class="btn yellow" href="#kelas">Mulai Belajar Sekarang →</a>
 <a class="btn yellow" href="ujian-mandarin.html" style="background:#ff0000;color:white;border:2px solid white">🎮 MAIN UJIAN - MandarinArena</a>
+<a href="#" onclick="bukaNilai(); return false;" style="display:inline-block;padding:12px 22px;margin:5px;background:#ff9800;color:white;border:2px solid white;border-radius:50px;font-weight:bold;text-decoration:none">📊 LIHAT NILAI UJIAN</a>
 <a class="btn white" href="#tentang">Kenalan Dulu</a><br>
 <a class="btn pink" href="https://instagram.com/chen_lemao">📸 Instagram @chen_lemao</a>
 <div class="stats"><div><b>10+</b>Tahun Pengalaman</div><div><b>500+</b>Siswa Sukses</div><div><b>4.9/5</b>Rating Siswa</div></div>
@@ -67,5 +68,39 @@ footer{text-align:center;padding:20px;font-size:13px;background:#fff}
 </div>
 
 <footer>© 2026 Hendera Chen Lemao - chenlemao.github.io | Belajar Mandarin Jadi Mudah & Menyenangkan</footer>
+<div id="popupNilai" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:999">
+<div style="background:white;margin:80px auto;padding:20px;border-radius:12px;max-width:400px;text-align:center">
+<h3>📊 Lihat Nilai Ujian</h3>
+<p>Masukkan NIS / No Absen kamu:</p>
+<input id="cariNis" placeholder="Tulis NIS / No Absen" style="width:90%;padding:10px;border:1px solid #ccc;border-radius:5px">
+<br><br>
+<button onclick="cariNilai()" style="padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:5px;font-weight:bold">Lihat Nilai Saya</button>
+<div id="hasilNilai" style="margin-top:15px;text-align:left"></div>
+<br>
+<button onclick="tutupNilai()" style="padding:8px 15px;background:#ccc;border:none;border-radius:5px">Tutup</button>
+</div>
+</div>
+
+<script>
+const URL_NILAI = "https://script.google.com/macros/s/AKfycbw7minIm8LL1cxp4gC9cdEF0GV4dQLD39OIyAH9uyrDD2B7jGE8LjOqNn_39xAP_zxr/exec";
+function bukaNilai(){ document.getElementById('popupNilai').style.display='block'; }
+function tutupNilai(){ document.getElementById('popupNilai').style.display='none'; }
+async function cariNilai(){
+  var nis = document.getElementById('cariNis').value.trim();
+  if(!nis){ alert('Isi NIS dulu ya!'); return; }
+  document.getElementById('hasilNilai').innerHTML = 'Mencari...';
+  try{
+    var res = await fetch(URL_NILAI + '?nis=' + encodeURIComponent(nis));
+    var data = await res.json();
+    if(data.length == 0){ document.getElementById('hasilNilai').innerHTML = 'NIS tidak ditemukan. Coba cek lagi ya!'; return; }
+    var html = '';
+    data.forEach(function(d){
+      html += '<div style="border:1px solid #ddd;padding:10px;border-radius:8px;margin-bottom:8px"><b>' + d.nama + '</b> (' + d.kelas + ')<br>Nilai: <b style="color:green;font-size:18px">' + d.nilai + '</b><br>Benar: ' + d.benar + ' dari ' + d.total + ' soal<br>Status: ' + d.status + '</div>';
+    });
+    document.getElementById('hasilNilai').innerHTML = html;
+  }catch(e){ document.getElementById('hasilNilai').innerHTML = 'Gagal mengambil nilai, coba lagi!'; }
+}
+</script>
+
 </body>
 </html>
