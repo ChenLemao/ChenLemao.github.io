@@ -95,9 +95,8 @@ async function cariNilai(){
     if(data.length == 0){ document.getElementById('hasilNilai').innerHTML = 'NIS tidak ditemukan. Coba cek lagi ya!'; return; }
     var html = '';
     data.forEach(function(d){
-      html += '<div style="border:1px solid #ddd;padding:10px;border-radius:8px;margin-bottom:8px"><b>' + d.nama + '</b> (' + d.kelas + ')<br>Nilai: <b style="color:green;font-size:18px">' + d.nilai + '</b><br>Benar: ' + d.benar + ' dari ' + d.total + ' soal<br>Status: ' + d.status + '</div>';
-    });
-    document.getElementById('hasilNilai').innerHTML = html;
+html += '<div style="border:1px solid #ddd;padding:10px;border-radius:8px;margin-bottom:8px"><b>' + d.nama + '</b> (' + d.kelas + ')<br>Nilai: <b style="color:#d32f2f;font-size:20px">' + d.nilai + '</b><br>' + (d.benar ? 'Benar: ' + d.benar + ' dari ' + d.total + ' soal<br>' : '') + (d.status ? 'Status: ' + d.status : '') + '</div>';
+});
   }catch(e){ document.getElementById('hasilNilai').innerHTML = 'Gagal mengambil nilai, coba lagi!'; }
 }
 </script>
