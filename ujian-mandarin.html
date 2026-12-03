@@ -175,12 +175,13 @@ function kumpulkan() {
   document.getElementById('pembahasan').innerHTML = bahasHtml;
   // KIRIM KE SPREADSHEET
 var namaKirim = document.getElementById('nama').value || '-';
+var nisKirim = document.getElementById('nis').value || '-';
 var kelasKirim = document.getElementById('kelas').value || '-';
 fetch('https://script.google.com/macros/s/AKfycbw7minIm8LL1cxp4gC9cdEF0GV4dQLD39OIyAH9uyrDD2B7jGE8LjOqNn_39xAP_zxr/exec', {
   method: 'POST',
   mode: 'no-cors',
   headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({nama: namaKirim, kelas: kelasKirim, nilai: nilai, benar: benar, total: soalData.length, status: nilai >= 75 ? 'LULUS' : 'REMEDIAL'})
+  body: JSON.stringify({nis: nisKirim, nama: namaKirim, kelas: kelasKirim, nilai: nilai, benar: benar, total: soalData.length, status: nilai >= 75 ? 'LULUS' : 'REMEDIAL'})
 });
   window.scrollTo(0,0);
 }
