@@ -82,19 +82,19 @@ footer{text-align:center;padding:20px;font-size:13px;background:#fff}
 </div>
 
 <script>
-AKfycbxCtJqFEfGs_qWH8US8xlM7ZNnDDhflCRPq9yS-bUNTd6AEnYTX5O6_L8JtUr3fKFhi
+const URL_NILAI = "https://script.google.com/macros/s/AKfycbxCtJqFEfGs_qWH8US8xlM7ZNnDDhflCRPq9yS-bUNTd6AEnYTXSO6_L8JtUr3fKFhi/exec";
 function bukaNilai(){ document.getElementById('popupNilai').style.display='block'; }
 function tutupNilai(){ document.getElementById('popupNilai').style.display='none'; }
 async function cariNilai(){
-  var nis = document.getElementById('cariNis').value.trim();
-  if(!nis){ alert('Isi NIS dulu ya!'); return; }
-  document.getElementById('hasilNilai').innerHTML = 'Mencari...';
-  try{
+var nis = document.getElementById('cariNis').value.trim();
+if(!nis){ alert('Isi NIS dulu ya!'); return; }
+document.getElementById('hasilNilai').innerHTML = 'Mencari...';
+try{
+var res = await fetch(URL_NILAI + '?nis=' + nis);
 var data = await res.json();
 if(!data.ok){ document.getElementById('hasilNilai').innerHTML = 'NIS tidak ditemukan. Coba cek lagi ya!'; return; }
 document.getElementById('hasilNilai').innerHTML = '<div style="border:1px solid #ddd;padding:10px;border-radius:8px"><b>' + data.nama + '</b> (' + data.kelas + ')<br>Skor: ' + data.skor + '<br>Benar: ' + data.benar + ' | Status: ' + data.status + '</div>';
-    document.getElementById('hasilNilai').innerHTML = html;
-  }catch(e){ document.getElementById('hasilNilai').innerHTML = 'Gagal mengambil nilai, coba lagi!'; }
+}catch(e){ document.getElementById('hasilNilai').innerHTML = 'Gagal mengambil nilai, coba lagi!'; }
 }
 </script>
 
