@@ -3,284 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soal Bahasa Mandarin Kelas XII - Chen Le Mao</title>
+<title>HydroArena - Ujian Mandarin</title>
 <style>
-  *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{margin:0;background:#fff7ed;color:#1f2937}
-  header{background:#ea580c;color:white;padding:24px 16px;text-align:center}
-  header h1{margin:0;font-size:24px}
-  header p{margin:6px 0 0;opacity:.9}
-  .container{max-width:800px;margin:0 auto;padding:16px}
-  .card{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-  .badge{display:inline-block;background:#ffedd5;color:#9a3412;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px}
-  .question{font-size:18px;font-weight:700;line-height:1.5;white-space:pre-line}
-  .dialog{background:#fef3c7;border-left:4px solid #f59e0b;padding:12px;border-radius:8px;margin:12px 0;white-space:pre-line;line-height:1.7}
-  .options{margin-top:12px;display:flex;flex-direction:column;gap:10px}
-  .opt{border:2px solid #e5e7eb;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
-  .opt:hover{border-color:#ea580c;background:#fff7ed}
-  .opt input{margin-top:4px;accent-color:#ea580c}
-  .opt.selected{border-color:#ea580c;background:#ffedd5}
-  .opt.correct{border-color:#16a34a;background:#dcfce7}
-  .opt.wrong{border-color:#dc2626;background:#fee2e2}
-  button{background:#ea580c;color:white;border:none;padding:14px 20px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
-  button:disabled{background:#d1d5db}
-  #result{display:none;text-align:center}
-  #score{font-size:48px;font-weight:800;color:#ea580c}
-  .progress{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}
-  #bar{height:100%;background:#ea580c;width:0%;transition:.3s}
-  .nav{display:flex;gap:10px;margin-top:16px}
-  .nav button:nth-child(1){background:#e5e7eb;color:#111}
-  small{color:#6b7280}
+* { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+body { background: #f2f2f2; }
+.header { background: #5b2d8e; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.header b { font-size: 18px; }
+.header span { background: #ff5722; padding: 6px 10px; border-radius: 6px; font-weight: bold; font-size: 13px; }
+.topbar { background: white; padding: 10px 16px; display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid #ddd; }
+.container { display: flex; gap: 16px; padding: 16px; max-width: 1100px; margin: auto; }
+.soal-box { background: white; flex: 2; padding: 20px; border-radius: 10px; }
+.soal-box h3 { color: #5b2d8e; margin-bottom: 8px; }
+.soal-box p { line-height: 1.6; margin-bottom: 14px; font-size: 16px; }
+.opsi { border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; gap: 10px; }
+.opsi:hover { background: #f5f0ff; }
+.opsi.aktif { background: #e8d5ff; border-color: #5b2d8e; font-weight: bold; }
+.nav-soal { display: flex; justify-content: space-between; margin-top: 16px; }
+button { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.btn-prev { background: #eee; }
+.btn-next { background: #5b2d8e; color: white; }
+.btn-kumpul { background: #ff5722; color: white; width: 100%; margin-top: 12px; }
+.panel { background: white; flex: 1; padding: 16px; border-radius: 10px; height: fit-content; }
+.grid-nomor { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.nomor { padding: 10px 0; text-align: center; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; background: #f9f9f9; }
+.nomor.dijawab { background: #4caf50; color: white; }
+.nomor.aktif { border: 2px solid #5b2d8e; }
+.popup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+.popup-box { background: white; padding: 24px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; }
+.hasil { display: none; max-width: 800px; margin: 16px auto; background: white; padding: 20px; border-radius: 12px; }
+.nilai-besar { font-size: 48px; font-weight: bold; color: #5b2d8e; text-align: center; }
+.status { text-align: center; padding: 8px; border-radius: 8px; margin: 12px 0; font-weight: bold; }
+.lulus { background: #e8f5e9; color: #2e7d32; }
+.remedial { background: #ffebee; color: #c62828; }
+@media(max-width: 700px){ .container{ flex-direction: column; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>🐱 Soal Bahasa Mandarin Kelas XII</h1>
-  <p>Chen Le Mao • Multiple Choice • Multiple Response • Matching</p>
-</header>
 
-<div class="container">
-  <div class="progress"><div id="bar"></div></div>
-  <p id="counter"><small>Soal 1 dari <span id="total"></span></small></p>
-
-  <div id="quiz" class="card">
-    <span class="badge" id="type"></span>
-    <div class="question" id="qtext"></div>
-    <div class="dialog" id="dialog" style="display:none"></div>
-    <div class="options" id="opts"></div>
-    <p id="hint" style="display:none;color:#16a34a;font-weight:700"></p>
-    <div class="nav">
-      <button onclick="prev()">← Sebelumnya</button>
-      <button id="nextBtn" onclick="next()">Berikutnya →</button>
+<div id="halaman-ujian">
+  <div class="header"><b>HydroArena</b><span id="timer">⏰ 90:00</span></div>
+  <div class="topbar"><span><b>Ujian Bahasa Mandarin</b> - Kelas XI</span><span id="info-jawab">Dijawab: 0 / 3</span></div>
+  <div class="container">
+    <div class="soal-box">
+      <div style="background:#f0f4ff;padding:12px;border-radius:10px;margin-bottom:12px;border:1px solid #c7d2fe">
+  <label><b>Nama:</b></label><br>
+  <input type="text" id="nama" placeholder="Tulis nama lengkap" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:5px">
+  
+        <label><b>NIS / No Absen</b><br><input id="nis" placeholder="Tulis NIS / No Absen" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:5px"></label><br>
+ <label><b>Kelas:</b></label><br>
+        <input type="text" id="kelas" placeholder="Contoh: XI-1" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:5px">
+</div>
+      <h3 id="judul-soal">Soal #1</h3>
+      <p id="teks-soal"></p>
+      <div id="list-opsi"></div>
+      <div class="nav-soal">
+        <button class="btn-prev" onclick="gantiSoal(-1)">Soal Sebelumnya</button>
+        <button class="btn-next" onclick="gantiSoal(1)">Soal Berikutnya</button>
+      </div>
+    </div>
+    <div class="panel">
+      <b>Navigasi Soal</b>
+      <div class="grid-nomor" id="grid-nomor"></div>
+      <button class="btn-kumpul" onclick="tanyaKumpul()">Kumpulkan Lembar Jawaban</button>
+      <p style="font-size:12px; color:#888; margin-top:8px; text-align:center;">Hijau = sudah dijawab. Klik nomor untuk pindah soal.</p>
     </div>
   </div>
+</div>
 
-  <div id="result" class="card">
-    <h2>Selesai! 🎉</h2>
-    <div id="score">0</div>
-    <p id="scoreText"></p>
-    <button onclick="location.reload()">Ulangi Kuis</button>
-    <p><small>Kunci jawaban untuk guru ada di bawah, disembunyikan dari siswa.</small></p>
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3>Kumpulkan Lembar Jawaban?</h3>
+    <p id="teks-popup" style="margin:12px 0; color:#555;"></p>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button style="background:#eee;" onclick="tutupPopup()">Periksa Kembali</button>
+      <button style="background:#ff5722; color:white;" onclick="kumpulkan()">Ya, Kumpulkan</button>
+    </div>
   </div>
+</div>
 
-  <!-- KUNCI JAWABAN GURU - JANGAN DIHAPUS, TAPI JANGAN DITAMPILKAN KE SISWA SAAT UJIAN -->
-  <details style="margin-top:16px">
-    <summary><b>🔒 Kunci Jawaban (Guru Saja)</b></summary>
-    <p><small>MC: 1.D 2.C 3.E 4.A 5.D 6.C 7.D 8.A 9.B 10.C 11.E 12.D 13.A 14.C 15.E 16.D 17.B 18.E 19.A 20.D 21.A 22.B 23.C 24.A 25.C 26.E<br>
-    MR: 1.A,C,D 2.A,B,C,D 3.A,B,E 4.A,B,C 5.A,B,C 6.B,D,E 7.C,D,E 8.A,B,E 9.A,B,C 10.C,D,E<br>
-    Matching: 1.A 2.C 3.D 4.B 5.E</small></p>
-  </details>
+<div class="hasil" id="halaman-hasil">
+  <h2 style="text-align:center;">Hasil Ujian</h2>
+  <div class="nilai-besar" id="nilai-akhir">0</div>
+  <div class="status" id="status-lulus"></div>
+  <p style="text-align:center;" id="detail-hasil"></p>
+  <div id="pembahasan"></div>
+  <button class="btn-next" style="width:100%; margin-top:16px;" onclick="location.reload()">Ulangi Ujian</button>
 </div>
 
 <script>
-// DATA SOAL - Diambil dari file Soal_Bahasa_Mandarin_Kelas_XII.doc
-const questions = [
-  // --- MULTIPLE CHOICE ---
+// ===== LAOSHI EDIT SOAL MANDARIN DI SINI SAJA =====
+const soalData = [
   {
-    type: "MULTIPLE CHOICE • No. 1",
-    q: "Apa arti kata “每天 měitiān”?",
-    dialog: "ÉRZI: Māma, xiǎo māo zhè jǐ tiān bù xiǎng chī dōngxi.\nMāma, kucing kecil beberapa hari ini tidak mau makan.\n\nMĀMA: Tā xiǎng hē shuǐ ma?\nDia mau minum air?\n\nÉRZI: Tā yě bù xiǎng hē shuǐ, měitiān dōu shuìjiào wǒ bù gāoxìng ne.\nDia juga tidak mau minum air, setiap hari tidur, aku tidak senang.",
-    options: ["Hari ini", "Seharian", "Setiap waktu", "Setiap hari", "Setiap saat"],
-    answer: [3], multiple: false
+    soal: "Apa arti dari kata 姓 (xìng) ?",
+    opsi: ["Marga", "Nama", "Suku", "Panggil", "Alamat"],
+    benar: 0,
+    bahas: "姓 (xìng) artinya Marga / nama keluarga."
   },
   {
-    type: "MULTIPLE CHOICE • No. 2",
-    q: "Xiǎo māo zhè jǐ tiān bù xiǎng chī dōngxi, érzi zěnmeyàng?\n(Kucing kecil tidak mau makan, bagaimana perasaan anak itu?)",
-    dialog: "Lihat dialog Soal No. 1 di atas.",
-    options: ["Hěn hǎo - Sangat baik", "Hěn gāoxìng - Sangat senang", "Bù gāoxìng - Tidak senang", "Shuìjiào - Tidur", "Bù xiǎng hē shuǐ - Tidak mau minum air"],
-    answer: [2], multiple: false
+    soal: "CONTOH SOAL 2 - Ganti dengan soal Mandarin Laoshi. Apa arti dari kata 你好 (nǐ hǎo) ?",
+    opsi: ["Selamat tinggal", "Halo / Apa kabar", "Terima kasih", "Maaf", "Selamat pagi"],
+    benar: 1,
+    bahas: "你好 (nǐ hǎo) artinya Halo / Apa kabar."
   },
   {
-    type: "MULTIPLE CHOICE • No. 3",
-    q: "Susunlah menjadi paragraf yang padu!\n(1) Wǒmen chángcháng yìqǐ xuéxí hé yìqǐ wánr\n(2) Xiè Péng shì wǒ de hǎo péngyǒu\n(3) Wǒ xiǎng gěi tā shēngrì lǐwù\n(4) Míngtiān shì tā de shēngrì",
-    dialog: "",
-    options: ["(2) – (3) – (4) – (1)", "(1) – (3) – (2) – (4)", "(1) – (2) – (3) – (4)", "(1) – (4) – (3) – (2)", "(2) – (1) – (4) – (3)"],
-    answer: [4], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 4",
-    q: "Susunlah: bàn / qī / wǒ / xuéxiào / qù / diǎn",
-    dialog: "",
-    options: ["Wǒ qī diǎn bàn qù xuéxiào", "Wǒ bàn qī diǎn qù xuéxiào", "Wǒ qù xuéxiào qī diǎn bàn", "Wǒ bàn qù xuéxiào qī diǎn", "Wǒ qī diǎn qù xuéxiào"],
-    answer: [0], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 5",
-    q: "Lengkapi: Nǐ jiào ... míngzi? (Kamu bernama ...?)",
-    dialog: "",
-    options: ["Zěnme - Bagaimana", "Ma - Apakah", "Shì - Adalah", "Shénme - Apa", "Wèishénme - Mengapa"],
-    answer: [3], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 10",
-    q: "Lengkapi: Nǐ bàba jīnnián ... dà le? (Ayahmu tahun ini ... besar?)",
-    dialog: "",
-    options: ["Jǐ - Berapa", "Duōshao - Berapa banyak", "Duō - Berapa (untuk usia)", "Dōu - Semua", "Xiǎo - Kecil"],
-    answer: [2], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 11",
-    q: "Apa arti kata “大学 dàxué”?",
-    dialog: "",
-    options: ["Sekolah", "Perpustakaan", "Restoran", "Kedai Teh", "Universitas / kampus"],
-    answer: [4], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 12",
-    q: "Perhatikan gambar anak tidur jam 9 malam.\nWǒ jǐ diǎn shuìjiào? (Jam berapa aku tidur?)",
-    dialog: "Gambar: Anak tidur malam hari.",
-    options: ["Xiàwǔ yì diǎn - Siang jam 1", "Xiàwǔ wǔ diǎn - Sore jam 5", "Wǎnshang qī diǎn - Malam jam 7", "Wǎnshang jiǔ diǎn - Malam jam 9", "Zǎoshang liù diǎn bàn - Pagi jam 6.30"],
-    answer: [3], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 13",
-    q: "Susunlah:\n(1) Wǒ huì shuō Hànyǔ\n(2) Wǒ zài xuéxí xiě Hànzì\n(3) Wǒ māma bù huì xiě Hànzì\n(4) Wǒ māma yě huì shuō Hànyǔ",
-    dialog: "",
-    options: ["(1) - (4) - (2) - (3)", "(2) - (3) - (4) - (2)", "(1) - (3) - (2) - (4)", "(4) - (2) - (3) - (1)", "(3) - (4) - (2) - (1)"],
-    answer: [0], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 15",
-    q: "Apa arti kata “语言 yǔyán”?",
-    dialog: "MÀIKÈ: Dàwèi, nǐ shì nǎ guó rén?\nDÀWÈI: Wǒ shì Měiguó rén, nǐ ne?\nMÀIKÈ: Wǒ shì Fǎguó rén.\nDÀWÈI: Nǐ de Zhōngwén hěn hǎo, nǐ huì shuō shénme yǔyán?\nMÀIKÈ: Wǒ huì shuō Fǎyǔ, Hànyǔ hé Yīngyǔ.",
-    options: ["Biodata", "Negara", "Hobi", "Tulisan", "Bahasa"],
-    answer: [4], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 16",
-    q: "Màikè bù huì shuō shénme yǔyán? (Maike tidak bisa bahasa apa?)",
-    dialog: "Lihat dialog No. 15. Maike bisa Prancis, Mandarin, Inggris.",
-    options: ["Hànyǔ", "Zhōngwén", "Yīngwén", "Rìyǔ - Bahasa Jepang", "Fǎyǔ - Bahasa Prancis"],
-    answer: [3], multiple: false
-  },
-  {
-    type: "MULTIPLE CHOICE • No. 17",
-    q: "Lengkapi: Zhuōzi shàng yǒu yì ... diànnǎo. (Di atas meja ada satu ... komputer.)",
-    dialog: "",
-    options: ["Hé", "Gè", "Yǒu", "Běn", "Zài"],
-    answer: [1], multiple: false
-  },
-  // --- MULTIPLE RESPONSE ---
-  {
-    type: "MULTIPLE RESPONSE • No. 1 - Pilih SEMUA yang benar",
-    q: "Pilih SEMUA informasi yang benar tentang guru baru berdasarkan percakapan Mali dan Lina.",
-    dialog: "MǍLÌ: Tīngshuō wǒmen yǒu xīn de Zhōngwén lǎoshī.\nLǏNÀ: Tā shì nǚ de lǎoshī. Tā hěn piàoliang.\nLǏNÀ: Lǎoshī xìng Zhāng. Tā jīnnián èrshíbā suì le.",
-    options: ["Guru baru adalah guru perempuan", "Guru bermarga Zhang", "Guru sangat cantik dan baik", "Guru berusia 28 tahun", "Guru adalah laki-laki"],
-    answer: [0,2,3], multiple: true
-  },
-  {
-    type: "MULTIPLE RESPONSE • No. 4",
-    q: "Pilih SEMUA susunan yang benar dan bermakna “Dia adalah teman sekelas saya”.",
-    dialog: "",
-    options: ["Tā shì wǒ de tóngxué", "Tā shì wǒ tóngxué", "Tā shì wǒ de tóngbān tóngxué", "Tā shì wǒ lǎoshī", "Tā shì wǒ péngyǒu"],
-    answer: [0,1,2], multiple: true
-  },
-  {
-    type: "MULTIPLE RESPONSE • No. 5",
-    q: "Pilih SEMUA yang benar dan bermakna “kata ganti orang”.",
-    dialog: "",
-    options: ["Wǒ - Saya", "Nǐ - Kamu", "Tā - Dia", "Nǎr - Di mana", "Shéi - Siapa"],
-    answer: [0,1,2], multiple: true
-  },
-  // --- MATCHING ---
-  {
-    type: "MATCHING • No. 1",
-    q: "Jodohkan: “Saya mau pergi ke sekolah” dalam Mandarin adalah?",
-    dialog: "",
-    options: ["Wǒ qù xuéxiào", "Nǐ jiào shénme míngzi?", "Nǐ zhù zài nǎr?", "Wǒ yào shàng cèsuǒ", "Wǒ yào shuìjiào"],
-    answer: [0], multiple: false
-  },
-  {
-    type: "MATCHING • No. 2",
-    q: "Jodohkan: “Siapa nama kamu?” dalam Mandarin adalah?",
-    dialog: "",
-    options: ["Wǒ qù xuéxiào", "Nǐ zhù zài nǎr?", "Nǐ jiào shénme míngzi?", "Wǒ yào shàng cèsuǒ", "Wǒ yào shuìjiào"],
-    answer: [2], multiple: false
-  },
-  {
-    type: "MATCHING • No. 3",
-    q: "Jodohkan: “Kamu tinggal dimana?” dalam Mandarin adalah?",
-    dialog: "",
-    options: ["Wǒ qù xuéxiào", "Nǐ jiào shénme míngzi?", "Wǒ yào shuìjiào", "Nǐ zhù zài nǎr?", "Wǒ yào shàng cèsuǒ"],
-    answer: [3], multiple: false
-  },
-  {
-    type: "MATCHING • No. 4",
-    q: "Jodohkan: “Saya mau ke toilet” dalam Mandarin adalah?",
-    dialog: "",
-    options: ["Wǒ qù xuéxiào", "Wǒ yào shàng cèsuǒ", "Nǐ jiào shénme míngzi?", "Nǐ zhù zài nǎr?", "Wǒ yào shuìjiào"],
-    answer: [1], multiple: false
-  },
-  {
-    type: "MATCHING • No. 5",
-    q: "Jodohkan: “Saya mau tidur” dalam Mandarin adalah?",
-    dialog: "",
-    options: ["Wǒ qù xuéxiào", "Nǐ jiào shénme míngzi?", "Nǐ zhù zài nǎr?", "Wǒ yào shàng cèsuǒ", "Wǒ yào shuìjiào"],
-    answer: [4], multiple: false
-  },
-];
-
-let idx = 0;
-let userAnswers = Array(questions.length).fill(null);
-let checked = Array(questions.length).fill(false);
-
-document.getElementById('total').innerText = questions.length;
-
-function render(){
-  const q = questions[idx];
-  document.getElementById('type').innerText = q.type;
-  document.getElementById('qtext').innerText = q.q;
-  const d = document.getElementById('dialog');
-  if(q.dialog){ d.style.display='block'; d.innerText=q.dialog; } else { d.style.display='none'; }
-  document.getElementById('counter').innerHTML = `<small>Soal ${idx+1} dari ${questions.length} ${q.multiple ? '• Bisa pilih lebih dari 1' : ''}</small>`;
-  document.getElementById('bar').style.width = ((idx)/(questions.length)*100)+'%';
-  document.getElementById('nextBtn').innerText = idx===questions.length-1 ? 'Lihat Nilai →' : 'Berikutnya →';
-
-  const optsDiv = document.getElementById('opts');
-  optsDiv.innerHTML='';
-  const letters = ['A','B','C','D','E'];
-  q.options.forEach((opt,i)=>{
-    const label = document.createElement('label');
-    label.className='opt';
-    const isChecked = userAnswers[idx] ? userAnswers[idx].includes(i) : false;
-    if(isChecked) label.classList.add('selected');
-    label.innerHTML = `<input type="${q.multiple?'checkbox':'radio'}" name="opt" ${isChecked?'checked':''} onchange="selectOpt(${i})"><span><b>${letters[i]}.</b> ${opt}</span>`;
-    optsDiv.appendChild(label);
-  });
-  document.getElementById('hint').style.display='none';
-}
-function selectOpt(i){
-  const q = questions[idx];
-  if(q.multiple){
-    let cur = userAnswers[idx] || [];
-    if(cur.includes(i)) cur = cur.filter(x=>x!==i);
-    else cur.push(i);
-    userAnswers[idx]=cur;
-  } else {
-    userAnswers[idx]=[i];
+    soal: "CONTOH SOAL 3 - Ganti dengan soal Mandarin Laoshi. Bagaimana cara menulis angka 3 dalam Mandarin?",
+    opsi: ["一", "二", "三", "四", "五"],
+    benar: 2,
+    bahas: "3 dalam Mandarin adalah 三 (sān)."
   }
-  render();
-}
-function prev(){ if(idx>0){ idx--; render(); } }
-function next(){
-  if(userAnswers[idx]===null){ alert('Pilih dulu jawabannya ya!'); return; }
-  if(idx < questions.length-1){ idx++; render(); }
-  else { finish(); }
-}
-function finish(){
-  let score=0;
-  questions.forEach((q,i)=>{
-    const u = (userAnswers[i]||[]).slice().sort().join(',');
-    const a = q.answer.slice().sort().join(',');
-    if(u===a) score++;
+];
+// ===== BATAS EDIT SOAL =====
+
+let index = 0;
+let jawaban = new Array(soalData.length).fill(-1);
+let sisaDetik = 90 * 60;
+setInterval(() => {
+  sisaDetik--;
+  let m = Math.floor(sisaDetik / 60);
+  let d = sisaDetik % 60;
+  document.getElementById('timer').innerText = "⏰ " + m + ":" + (d < 10 ? "0" + d : d);
+}, 1000);
+
+function tampilkanSoal() {
+  let s = soalData[index];
+  document.getElementById('judul-soal').innerText = "Soal #" + (index + 1) + " / " + soalData.length;
+  document.getElementById('teks-soal').innerText = s.soal;
+  let html = "";
+  let huruf = ["A","B","C","D","E"];
+  s.opsi.forEach((o, i) => {
+    let aktif = jawaban[index] === i ? "aktif" : "";
+    html += `<div class="opsi ${aktif}" onclick="pilih(${i})"><b>${huruf[i]}.</b><span>${o}</span></div>`;
   });
-  document.getElementById('quiz').style.display='none';
-  document.getElementById('result').style.display='block';
-  document.getElementById('score').innerText = score + ' / ' + questions.length;
-  document.getElementById('scoreText').innerText = `Nilai kamu: ${Math.round(score/questions.length*100)} • ${score>=questions.length*0.7 ? 'Luar biasa! 加油！' : 'Terus semangat belajar ya! 加油！'}`;
-  document.getElementById('bar').style.width='100%';
+  document.getElementById('list-opsi').innerHTML = html;
+  let grid = "";
+  soalData.forEach((_, i) => {
+    let cls = jawaban[i] !== -1 ? "dijawab" : "";
+    if (i === index) cls += " aktif";
+    grid += `<div class="nomor ${cls}" onclick="loncat(${i})">${i+1}</div>`;
+  });
+  document.getElementById('grid-nomor').innerHTML = grid;
+  let sudah = jawaban.filter(j => j !== -1).length;
+  document.getElementById('info-jawab').innerText = `Dijawab: ${sudah} / ${soalData.length}`;
 }
-render();
+function pilih(i) { jawaban[index] = i; tampilkanSoal(); }
+function gantiSoal(n) { index = Math.max(0, Math.min(soalData.length - 1, index + n)); tampilkanSoal(); }
+function loncat(i) { index = i; tampilkanSoal(); }
+function tanyaKumpul() {
+  let sudah = jawaban.filter(j => j !== -1).length;
+  let belum = soalData.length - sudah;
+  document.getElementById('teks-popup').innerText = `Anda telah menjawab ${sudah} dari ${soalData.length} butir soal (masih terdapat ${belum} butir soal belum dijawab). Yakin ingin menyelesaikan ujian dan mengumpulkan lembar jawaban?`;
+  document.getElementById('popup').style.display = "flex";
+}
+function tutupPopup() { document.getElementById('popup').style.display = "none"; }
+function kumpulkan() {
+  document.getElementById('popup').style.display = "none";
+  document.getElementById('halaman-ujian').style.display = "none";
+  document.getElementById('halaman-hasil').style.display = "block";
+  let benar = 0;
+  let bahasHtml = "<h3 style='margin-top:16px;'>Pembahasan</h3>";
+  soalData.forEach((s, i) => {
+    let jwb = jawaban[i];
+    let ok = jwb === s.benar;
+    if (ok) benar++;
+    bahasHtml += `<div style="border:1px solid #ddd; padding:12px; border-radius:8px; margin-top:8px;"><b>Soal ${i+1} - ${ok ? "✅ Benar" : "❌ Salah"}</b><p style="margin-top:6px;">${s.bahas}</p></div>`;
+  });
+  let nilai = Math.round(benar / soalData.length * 100);
+  document.getElementById('nilai-akhir').innerText = nilai;
+  let st = document.getElementById('status-lulus');
+  if (nilai >= 75) { st.innerText = "SELAMAT, ANDA LULUS!"; st.className = "status lulus"; }
+  else { st.innerText = "REMEDIAL - Nilai di bawah KKM (75)"; st.className = "status remedial"; }
+  document.getElementById('detail-hasil').innerText = `Benar ${benar} dari ${soalData.length} soal`;
+  document.getElementById('pembahasan').innerHTML = bahasHtml;
+  // KIRIM KE SPREADSHEET
+var namaKirim = document.getElementById('nama').value || '-';
+var nisKirim = document.getElementById('nis').value || '-';
+var kelasKirim = document.getElementById('kelas').value || '-';
+fetch('https://script.google.com/macros/s/AKfycbw7minIm8LL1cxp4gC9cdEF0GV4dQLD39OIyAH9uyrDD2B7jGE8LjOqNn_39xAP_zxr/exec', {
+  method: 'POST',
+  mode: 'no-cors',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({nis: nisKirim, nama: namaKirim, kelas: kelasKirim, nilai: nilai, benar: benar, total: soalData.length, status: nilai >= 75 ? 'LULUS' : 'REMEDIAL'})
+});
+  window.scrollTo(0,0);
+}
+tampilkanSoal();
 </script>
-</body>
-</html>
+  <script>
+// === ANTI CURANG VERSI A - FIX FINAL, GAK NGULANG LAGI ===
+let pelanggaran = parseInt(localStorage.getItem('pelanggaran_ujian') || '0');
+
+// Kalau sudah pernah kena 3x, langsung kunci dari awal
+if (localStorage.getItem('ujian_diblokir') === 'ya') {
+  document.body.innerHTML = '<div style="text-align:center;padding:60px 20px;font-family:sans-serif"><h1 style="font-size:50px">⛔</h1><h2>Ujian Dikumpulkan Otomatis</h2><p>Kamu sudah 3x pindah tab / buka aplikasi lain saat ujian.</p><p>Silahkan hubungi guru untuk membuka kembali.</p><p style="color:#888">Kode: DIBLOKIR-3X</p></div>';
+  throw new Error('Diblokir');
+}
+
+function kenaCurang() {
+  pelanggaran++;
+  localStorage.setItem('pelanggaran_ujian', pelanggaran);
+
+  if (pelanggaran >= 3) {
+    localStorage.setItem('ujian_diblokir', 'ya');
+    alert('⛔ PELANGGARAN 3x! Ujian dikumpulkan otomatis!');
+    // Langsung tampilkan layar terkunci, TANPA reload
+    document.body.innerHTML = '<div style="text-align:center;padding:60px 20px;font-family:sans-serif"><h1 style="font-size:50px">⛔</h1><h2>Ujian Dikumpulkan Otomatis</h2><p>Kamu sudah 3x pindah tab / buka aplikasi lain saat ujian.</p><p>Silahkan hubungi guru untuk membuka kembali.</p><p style="color:#888">Nilai sudah tersimpan.</p></div>';
+  } else {
+    alert('⚠️ PERINGATAN ' + pelanggaran + '/3! Jangan pindah tab / buka aplikasi lain!\nSisa ' + (3-pelanggaran) + 'x lagi ujian dikumpulkan otomatis!');
+  }
+}
+
+let sudahKena = false;
+function deteksiCurang() {
+  if (sudahKena) return;
+  sudahKena = true;
+  setTimeout(()=>{ sudahKena = false; }, 1000);
+  kenaCurang();
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) deteksiCurang();
+});
+window.addEventListener('blur', function() {
+  deteksiCurang();
+});
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+</script>
